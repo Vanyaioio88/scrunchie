@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>麦芽糖 · 钩织发圈配色盘 · Scrunchie Color Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: #FAF7F2;
+      color: #3D2E24;
+    }
+    .yarn-swatch {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .yarn-swatch:hover {
+      transform: scale(1.1);
+    }
+    .ring-row {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3ECE2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5C8B8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#E8D5C4] selection:text-[#3D2E24]">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div id="toastInner" class="bg-[#3D2E24] text-[#FAF7F2] text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-[#E6B89C]"></i>
+      <span id="toastMsg">已保存配色方案</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#E8E0D5]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#5C321E] text-[#FAF7F2] flex items-center justify-center shadow-sm">
+          <i data-lucide="palette" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-[#3D2E24] leading-tight">麦芽糖 · 钩织发圈配色盘</h1>
+          <p class="text-xs text-[#8A7566]">挑选喜欢的颜色，织出心动发圈</p>
+        </div>
+      </div>
+
+
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- Top Full-Width Color Palette Bar (配色盘) with Hover Floating Overlay -->
+    <section id="paletteSection" class="relative z-20 bg-white rounded-2xl border border-[#E8E0D5] shadow-sm p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-semibold text-[#3D2E24]">配色盘</h2>
+        </div>
+        <div id="presetFilterTabs" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div id="paletteGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 max-h-[74px] overflow-y-auto pr-1"></div>
+
+      <!-- Floating Expanded Palette Overlay (aligned pixel-for-pixel in place) -->
+      <div id="paletteOverlay" class="hidden !mt-0 absolute -top-[1px] -left-[1px] -right-[1px] z-40 bg-white rounded-2xl border border-[#D8CBB8] shadow-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-semibold text-[#3D2E24]">配色盘</h2>
+            <button id="btnCloseOverlay" type="button" class="text-[11px] px-2 py-0.5 rounded-md border border-[#E2D6C8] text-[#6E5B4E] hover:bg-[#F5EFE6]">收起</button>
+          </div>
+          <div id="overlayFilterTabs" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="overlayPaletteGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left: Interactive Scrunchie Preview -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-[#E8E0D5] shadow-sm overflow-hidden">
+        <div class="px-3.5 py-2.5 border-b border-[#F1EAE0] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-sm font-semibold text-[#3D2E24] whitespace-nowrap">钩织配色预览</span>
+            <span id="activeRingBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#F5EFE6] text-[#5C321E] border border-[#E2D6C8] whitespace-nowrap">
+              第 1 圈 · 中心底圈
+            </span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btnRandom" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-[#FCF9F5] border border-[#E2D6C8] text-[#3D2E24] hover:bg-[#F5EFE6] transition-colors whitespace-nowrap">
+              <i data-lucide="sparkles" class="w-3 h-3 text-[#B86B52]"></i>
+              <span>灵感</span>
+            </button>
+            <button id="btnSave" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-[#FCF9F5] border border-[#E2D6C8] text-[#3D2E24] hover:bg-[#F5EFE6] transition-colors whitespace-nowrap">
+              <i data-lucide="bookmark" class="w-3 h-3 text-[#B86B52]"></i>
+              <span>收藏</span>
+            </button>
+            <button id="btnShareLink" type="button" title="复制配色分享链接" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-[#FCF9F5] border border-[#E2D6C8] text-[#3D2E24] hover:bg-[#F5EFE6] transition-colors whitespace-nowrap">
+              <i data-lucide="link" class="w-3 h-3 text-[#B86B52]"></i>
+              <span>分享</span>
+            </button>
+            <button id="btnExport" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold bg-[#5C321E] border border-[#5C321E] text-[#FAF7F2] hover:bg-[#4A2717] transition-colors shadow-sm whitespace-nowrap">
+              <i data-lucide="download" class="w-3 h-3"></i>
+              <span>导出</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div id="canvasStage" class="relative w-full py-4 px-3 sm:h-[430px] flex items-center justify-center transition-colors duration-300" style="background: radial-gradient(circle at 30% 30%, #F7F1E8, #E9DFD1);">
+          <canvas id="scrunchieCanvas" class="w-full max-w-[406px] aspect-square cursor-pointer drop-shadow-md"></canvas>
+        </div>
+
+        <!-- Preview Controls -->
+        <div class="p-3.5 bg-[#FCF9F5] border-t border-[#F1EAE0] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-[#6E5B4E]">圈数结构:</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btnPreset7" class="px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white hover:bg-[#F5EFE6] text-[#3D2E24]">经典7圈对称</button>
+              <button type="button" id="btnPreset5" class="px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white hover:bg-[#F5EFE6] text-[#3D2E24]">简约5圈</button>
+              <button type="button" id="btnAddRing" class="px-2 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white hover:bg-[#F5EFE6] text-[#3D2E24]" title="增加一圈">+1 圈</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium text-[#6E5B4E]">拍照背景:</span>
+            <div class="flex items-center gap-1.5" id="bgButtons">
+              <button type="button" data-bg="fleece" class="bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#5C321E] bg-[#5C321E] text-white">羊羔毛</button>
+              <button type="button" data-bg="cream" class="bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]">米白布</button>
+              <button type="button" data-bg="linen" class="bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]">亚麻灰</button>
+              <button type="button" data-bg="walnut" class="bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]">胡桃木</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-0.5">
+            <label for="ruffleRange" class="text-xs font-medium text-[#6E5B4E] whitespace-nowrap">荷叶边褶皱:</label>
+            <input id="ruffleRange" type="range" min="10" max="36" value="24" class="w-full accent-[#5C321E] cursor-pointer" />
+            <span id="ruffleVal" class="text-xs text-[#8A7566] w-8 text-right">24</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Ring Editor & Yarn Swatches -->
+      <section class="lg:col-span-7 space-y-5">
+
+        <!-- 1. Ring Layers -->
+        <div class="bg-white rounded-2xl border border-[#E8E0D5] shadow-sm p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-semibold text-[#3D2E24]">圈层颜色与宽度（从里到外）</h2>
+              <p id="symmetryHint" class="text-xs text-[#8A7566] mt-0.5">第 1 圈联动 3/5 圈，第 2 圈联动 6 圈</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <span class="text-xs font-medium text-[#5C321E]">联动模式</span>
+                <button id="btnSymmetry" type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-[#5C321E] transition-colors duration-200 focus:outline-none">
+                  <span id="symmetryKnob" class="inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-white shadow transition-transform duration-200" style="transform: translateX(18px);"></span>
+                </button>
+              </label>
+              <button type="button" id="btnReverseOrder" class="text-xs font-medium text-[#5C321E] hover:underline flex items-center gap-1">
+                <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+                <span>内外反转</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="ringList" class="space-y-2"></div>
+        </div>
+
+
+
+
+
+      </section>
+    </div>
+
+    <!-- Full-Width Horizontal Yarn Swatch Library -->
+    <section class="bg-white rounded-2xl border border-[#E8E0D5] shadow-sm p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <h2 class="text-sm font-semibold text-[#3D2E24]">毛线色卡库</h2>
+          <div id="swatchTabs" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="customColorPicker" class="text-xs text-[#6E5B4E]">自定义:</label>
+          <input id="customColorPicker" type="color" value="#5C321E" class="w-7 h-7 rounded cursor-pointer border border-[#E2D6C8] p-0.5 bg-white" />
+          <input id="customHexInput" type="text" value="#5C321E" maxlength="7" class="w-20 text-xs font-mono px-2 py-1 rounded border border-[#E2D6C8] bg-[#FCF9F5] uppercase focus:outline-none focus:border-[#5C321E]" />
+        </div>
+      </div>
+      <div id="swatchGrid" class="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-2.5 pt-1"></div>
+    </section>
+
+    <!-- Saved Combos -->
+    <section class="bg-white rounded-2xl border border-[#E8E0D5] shadow-sm p-4">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-semibold text-[#3D2E24]">我的收藏</h2>
+          <span id="savedCount" class="text-xs px-2 py-0.5 rounded-full bg-[#F5EFE6] text-[#6E5B4E]">0</span>
+        </div>
+        <span class="text-xs text-[#8A7566]">仅保存在当前浏览器</span>
+      </div>
+      <div id="savedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 pb-8 pt-2 text-center text-xs text-[#8A7566]">
+    Made with <span class="text-[#B86B52]">♥</span> by Vanya · © 2026
+  </footer>
+
+  <script>
+    // ====== Data Definitions ======
+    const USER_PRESETS = [
+      {
+        id: 'u1',
+        name: '焦糖莓果粉',
+        note: '顶部作品 · 棕粉蓝撞色',
+        rings: [
+          { color: '#5C321E', label: '中心底圈', width: 2.2 },
+          { color: '#D88A94', label: '点缀条纹', width: 1.0 },
+          { color: '#5C321E', label: '过渡底色', width: 0.9 },
+          { color: '#7CA5C4', label: '核心跳色', width: 1.0 },
+          { color: '#5C321E', label: '过渡底色', width: 0.9 },
+          { color: '#D88A94', label: '呼应条纹', width: 1.0 },
+          { color: '#D8C7AE', label: '外圈花边', width: 1.4 }
+        ]
+      },
+      {
+        id: 'u2',
+        name: '浓缩海盐蓝',
+        note: '左下作品 · 深棕驼金蓝',
+        rings: [
+          { color: '#332118', label: '中心底圈', width: 2.2 },
+          { color: '#2D6F8E', label: '点缀条纹', width: 1.0 },
+          { color: '#332118', label: '过渡底色', width: 0.9 },
+          { color: '#A4844C', label: '核心跳色', width: 1.0 },
+          { color: '#332118', label: '过渡底色', width: 0.9 },
+          { color: '#2D6F8E', label: '呼应条纹', width: 1.0 },
+          { color: '#EAE6DC', label: '外圈花边', width: 1.4 }
+        ]
+      },
+      {
+        id: 'u3',
+        name: '晨雾灰蓝调',
+        note: '右下作品 · 浅灰双蓝白',
+        rings: [
+          { color: '#B9B6AD', label: '中心底圈', width: 2.2 },
+          { color: '#7A9BC0', label: '点缀条纹', width: 1.0 },
+          { color: '#B9B6AD', label: '过渡底色', width: 0.9 },
+          { color: '#386F8A', label: '核心跳色', width: 1.0 },
+          { color: '#B9B6AD', label: '过渡底色', width: 0.9 },
+          { color: '#7A9BC0', label: '呼应条纹', width: 1.0 },
+          { color: '#ECE8DD', label: '外圈花边', width: 1.4 }
+        ]
+      }
+    ];
+
+    const PRESET_CATEGORIES = [
+      { id: 'all', name: '全部' },
+      { id: 'mine', name: '经典配色' },
+      { id: 'christmas', name: '圣诞色系' },
+      { id: 'bluegold', name: '黑蓝金 / 蓝金白' },
+      { id: 'rainbow', name: '彩虹色系' },
+      { id: 'maillard', name: '美拉德复古' },
+      { id: 'sweet', name: '甜美奶霜' },
+      { id: 'morandi', name: '莫兰迪温柔' },
+      { id: 'fresh', name: '清新森系' },
+      { id: 'blackred', name: '黑红 / 黑红金' }
+    ];
+
+    const CURATED_PRESETS = [
+      { id: 'c1', cat: 'fresh', name: '抹茶红豆奶盖', note: '绿豆沙撞色', colors: ['#4E6146', '#B35D64', '#4E6146', '#E5D3B3', '#4E6146', '#B35D64', '#F3EFE6'] },
+      { id: 'c2', cat: 'sweet', name: '芋泥波波奶茶', note: '软糯紫粉调', colors: ['#8C7A9B', '#D9B8C4', '#8C7A9B', '#5A464C', '#8C7A9B', '#D9B8C4', '#F2E9E4'] },
+      { id: 'c3', cat: 'fresh', name: '复古森系苔藓', note: '棕绿自然感', colors: ['#4A5440', '#C68B59', '#4A5440', '#879E82', '#4A5440', '#C68B59', '#E6DEC8'] },
+      { id: 'c4', cat: 'maillard', name: '落日焦糖橘', note: '暖秋美拉德', colors: ['#6B3E26', '#D97B48', '#6B3E26', '#E8B86D', '#6B3E26', '#D97B48', '#F4EBD9'] },
+      { id: 'c5', cat: 'sweet', name: '黑巧草莓甜心', note: '浓郁甜酷风', colors: ['#3B2822', '#E295A4', '#3B2822', '#F5DCE0', '#3B2822', '#E295A4', '#FFF8F3'] },
+      { id: 'c6', cat: 'morandi', name: '鼠尾草海盐', note: '低饱和灰绿', colors: ['#7D8F82', '#527988', '#7D8F82', '#C5B398', '#7D8F82', '#527988', '#EFECE4'] },
+      { id: 'c7', cat: 'maillard', name: '栗子燕麦拿铁', note: '同色系渐变', colors: ['#5C3A28', '#9E7356', '#5C3A28', '#D8C7AE', '#5C3A28', '#9E7356', '#F4EDE2'] },
+      { id: 'c8', cat: 'maillard', name: '复古酒红格调', note: '勃艮第撞金', colors: ['#4A2226', '#A4844C', '#4A2226', '#C88D8D', '#4A2226', '#A4844C', '#EAE2D6'] },
+      { id: 'c9', cat: 'maillard', name: '英伦牛仔卡其', note: '藏青配焦糖', colors: ['#2B3E52', '#C68B59', '#2B3E52', '#E8B86D', '#2B3E52', '#C68B59', '#EFECE6'] },
+      { id: 'c56', cat: 'maillard', name: '黑咖鼠尾草', note: '黑咖+灰绿+焦糖驼', colors: ['#332118', '#7D8F82', '#332118', '#A4844C', '#332118', '#7D8F82', '#D8C7AE'] },
+      { id: 'c57', cat: 'maillard', name: '烤栗橄榄绿', note: '栗棕+橄榄灰绿+奶白', colors: ['#6B3E26', '#6E7B58', '#6B3E26', '#EAE6DC', '#6B3E26', '#6E7B58', '#B39278'] },
+      { id: 'c58', cat: 'maillard', name: '森系美拉德', note: '苔藓灰绿+肉桂深咖', colors: ['#55634D', '#9E7356', '#55634D', '#4A2B1D', '#55634D', '#9E7356', '#E5DDD0'] },
+      { id: 'c59', cat: 'maillard', name: '肉桂抹茶拿铁', note: '奶茶棕+灰抹茶+麦黄', colors: ['#8B5E3C', '#87967E', '#8B5E3C', '#D4A86A', '#8B5E3C', '#87967E', '#F2EDE4'] },
+      { id: 'c60', cat: 'maillard', name: '复古松烟可可', note: '可可灰+烟青绿+肉桂', colors: ['#4F3D39', '#677B72', '#4F3D39', '#C68B59', '#4F3D39', '#677B72', '#DFD3C3'] },
+      { id: 'c10', cat: 'sweet', name: '蜜桃乌龙气泡', note: '温柔橘粉调', colors: ['#B86B52', '#F2B5A7', '#B86B52', '#F9E4D4', '#B86B52', '#F2B5A7', '#FFF9F3'] },
+      { id: 'c11', cat: 'sweet', name: '海盐芝士蓝莓', note: '奶蓝配鹅黄', colors: ['#7A9BC0', '#E8C872', '#7A9BC0', '#DCE7F2', '#7A9BC0', '#E8C872', '#FAF8F2'] },
+      { id: 'c51', cat: 'sweet', name: '草莓奶昔', note: '草莓粉+奶白+樱桃红', colors: ['#E896A4', '#FFFDF8', '#E896A4', '#D94A56', '#E896A4', '#FFFDF8', '#FFFDF8'] },
+      { id: 'c52', cat: 'sweet', name: '白桃玫瑰冻', note: '奶白底+樱粉+玫瑰红', colors: ['#FAF6EE', '#F2B8C2', '#FAF6EE', '#C84B5B', '#FAF6EE', '#F2B8C2', '#F2B8C2'] },
+      { id: 'c53', cat: 'sweet', name: '红丝绒奶油', note: '樱桃红+纯奶白+柔粉', colors: ['#C83745', '#FFFDF8', '#C83745', '#F2B8C2', '#C83745', '#FFFDF8', '#FFFDF8'] },
+      { id: 'c54', cat: 'sweet', name: '初恋樱花莓', note: '樱粉底+豆沙红+奶白', colors: ['#F5DCE0', '#D46A76', '#F5DCE0', '#FFFDF8', '#F5DCE0', '#D46A76', '#F2B8C2'] },
+      { id: 'c55', cat: 'sweet', name: '覆盆子千层', note: '玫瑰粉+奶白+正红心', colors: ['#D88A94', '#FAF6EE', '#D88A94', '#B82937', '#D88A94', '#FAF6EE', '#FAF6EE'] },
+      { id: 'c12', cat: 'morandi', name: '烟灰玫瑰茶', note: '高级灰粉调', colors: ['#7E7574', '#C99AA0', '#7E7574', '#E5D5D2', '#7E7574', '#C99AA0', '#F3EFEA'] },
+      { id: 'c13', cat: 'morandi', name: '法式亚麻蓝', note: '冷调灰蓝棕', colors: ['#6B7A8C', '#A89B8C', '#6B7A8C', '#B8C9D4', '#6B7A8C', '#A89B8C', '#F2EFE9'] },
+      { id: 'c14', cat: 'fresh', name: '青柠薄荷苏打', note: '夏日清爽绿', colors: ['#6A8D73', '#D9C878', '#6A8D73', '#B8D4C2', '#6A8D73', '#D9C878', '#F7F9F2'] },
+      { id: 'c15', cat: 'fresh', name: '向日葵麦田', note: '明媚姜黄绿', colors: ['#C99E48', '#5E7454', '#C99E48', '#F2DF9F', '#C99E48', '#5E7454', '#F8F4E8'] },
+      // 彩虹色系（同明度/同饱和度和谐毛线配色）
+      { id: 'c16', cat: 'rainbow', name: '奶油糖霜彩虹', note: '柔雾粉彩渐变', colors: ['#E99B9E', '#F2C195', '#F3DF99', '#A8D4B8', '#9BC4E2', '#C5B4DF', '#FAF6EE'] },
+      { id: 'c17', cat: 'rainbow', name: '复古毛线彩虹', note: '法式手染线调', colors: ['#C9685E', '#D9945E', '#DEC078', '#7FA688', '#6D95AD', '#9B84A8', '#EAE2D3'] },
+      { id: 'c18', cat: 'rainbow', name: '日落极光渐变', note: '暖粉到海盐蓝', colors: ['#D87B87', '#E6A27C', '#EDD089', '#A2CCB6', '#7FA9C9', '#A99BC7', '#F7F3EA'] },
+      { id: 'c19', cat: 'rainbow', name: '春日野花彩虹', note: '清新田园彩线', colors: ['#DE7A7A', '#E8AE68', '#9DC482', '#6FB5A6', '#729EC7', '#AC8EC4', '#FFFDF8'] },
+      { id: 'c61', cat: 'rainbow', name: '焦糖琥珀彩虹', note: '暖棕压底复古彩', colors: ['#5C3A28', '#C9685E', '#D99B52', '#7E9E7A', '#6A8FA8', '#987E9C', '#E8DFD1'] },
+      { id: 'c62', cat: 'rainbow', name: '海盐棉花糖', note: '浅色软萌彩虹', colors: ['#F4B8C2', '#F7D3A2', '#F5E8A8', '#B8E0C8', '#AED2EB', '#D4C2EB', '#FFFDF8'] },
+      // 黑红色系
+      { id: 'c20', cat: 'blackred', name: '黑红经典玫瑰', note: '酷飒正红撞黑', colors: ['#1E1E22', '#C82333', '#1E1E22', '#E63946', '#1E1E22', '#C82333', '#2B2B30'] },
+      { id: 'c21', cat: 'blackred', name: '暗夜酒红丝绒', note: '深邃车厘子红', colors: ['#1A181B', '#7D1B2A', '#1A181B', '#A92B38', '#1A181B', '#7D1B2A', '#3B181E'] },
+      { id: 'c22', cat: 'blackred', name: '黑红奶白滚边', note: '黑白红复古条纹', colors: ['#222226', '#B82937', '#222226', '#7D1B2A', '#222226', '#B82937', '#F2ECE4'] },
+      { id: 'c23', cat: 'blackred', name: '绯红曜石棋盘', note: '红底黑条撞色', colors: ['#A92B38', '#1E1E22', '#A92B38', '#2F2F35', '#A92B38', '#1E1E22', '#1E1E22'] },
+      // 黑红加黄色系
+      { id: 'c24', cat: 'blackred', name: '黑红金经典', note: '黑红底+金黄花边', colors: ['#1E1E22', '#C82333', '#1E1E22', '#E8B86D', '#1E1E22', '#C82333', '#C99E48'] },
+      { id: 'c25', cat: 'blackred', name: '复古学院风', note: '酒红黑+明黄跳色', colors: ['#222226', '#7D1B2A', '#222226', '#F2C94C', '#222226', '#7D1B2A', '#EFECE4'] },
+      { id: 'c26', cat: 'blackred', name: '暖阳绯红黑', note: '红底黑条+亮黄心', colors: ['#A92B38', '#1E1E22', '#A92B38', '#F2C94C', '#A92B38', '#1E1E22', '#1E1E22'] },
+      { id: 'c27', cat: 'blackred', name: '姜黄黑红撞色', note: '黑底姜黄+正红心', colors: ['#2B2B30', '#C99E48', '#2B2B30', '#C82333', '#2B2B30', '#C99E48', '#D8C7AE'] },
+      { id: 'c28', cat: 'blackred', name: '低饱和烟熏黑红金', note: '炭灰+豆沙红+哑金', colors: ['#363336', '#9B4D54', '#363336', '#CBB07A', '#363336', '#9B4D54', '#E5DDD0'] },
+      { id: 'c29', cat: 'blackred', name: '丝绒香槟黑红', note: '曜石黑+酒红+香槟金', colors: ['#1E1E22', '#7D1B2A', '#1E1E22', '#DEC484', '#1E1E22', '#7D1B2A', '#2B2B30'] },
+      { id: 'c30', cat: 'blackred', name: '高饱和炽烈红黑金', note: '正红底+黑条+亮金心', colors: ['#C82333', '#1E1E22', '#C82333', '#E8B84B', '#C82333', '#1E1E22', '#1E1E22'] },
+      { id: 'c31', cat: 'blackred', name: '古铜黑红宫廷', note: '黑咖+砖红+古铜金边', colors: ['#262022', '#A63A3A', '#262022', '#B88940', '#262022', '#A63A3A', '#DEC484'] },
+      { id: 'c32', cat: 'blackred', name: '雾感黑茶玫瑰金', note: '低饱和黑灰+玫瑰金', colors: ['#3B3536', '#B56B70', '#3B3536', '#DFC596', '#3B3536', '#B56B70', '#F2ECE4'] },
+      // 圣诞色系
+      { id: 'c33', cat: 'christmas', name: '经典圣诞松果', note: '高饱和红绿金白', colors: ['#234F36', '#C82333', '#234F36', '#E8C872', '#234F36', '#C82333', '#FAF6EE'] },
+      { id: 'c34', cat: 'christmas', name: '低饱和北欧圣诞', note: '雾感灰绿+豆沙红', colors: ['#4A6154', '#A8585B', '#4A6154', '#D8C7AE', '#4A6154', '#A8585B', '#F2EDE4'] },
+      { id: 'c35', cat: 'christmas', name: '姜饼屋热红酒', note: '焦糖棕+酒红+松绿', colors: ['#7C4D33', '#9E2A3B', '#7C4D33', '#3E634D', '#7C4D33', '#9E2A3B', '#F4EDE2'] },
+      { id: 'c36', cat: 'christmas', name: '冬日雪夜圣诞', note: '酒红+墨绿+奶白金边', colors: ['#8B2635', '#2E523E', '#8B2635', '#FFFDF8', '#8B2635', '#2E523E', '#DEC484'] },
+      { id: 'c37', cat: 'christmas', name: '槲寄生金铃铛', note: '墨绿+香槟金+樱桃红', colors: ['#294636', '#C9A24D', '#294636', '#B8333E', '#294636', '#C9A24D', '#F5EFE6'] },
+      { id: 'c46', cat: 'christmas', name: '草莓圣诞树', note: '草莓粉底+薄荷草绿', colors: ['#E896A4', '#A8D8B9', '#E896A4', '#5CA87B', '#E896A4', '#A8D8B9', '#FFFDF8'] },
+      { id: 'c47', cat: 'christmas', name: '圣诞糖果屋', note: '樱桃红底+浅绿薄荷', colors: ['#D94A56', '#98CFA8', '#D94A56', '#FFFDF8', '#D94A56', '#98CFA8', '#DDF0E4'] },
+      { id: 'c48', cat: 'christmas', name: '粉雪松林铃铛', note: '樱花粉底+蓝绿跳红', colors: ['#F2B8C2', '#4EA8A0', '#F2B8C2', '#D94A56', '#F2B8C2', '#4EA8A0', '#FFFDF8'] },
+      { id: 'c49', cat: 'christmas', name: '浆果薄荷圣诞', note: '正红底+蓝绿+浅薄荷', colors: ['#C83745', '#4B9B96', '#C83745', '#A8E0CC', '#C83745', '#4B9B96', '#FAF6EE'] },
+      { id: 'c50', cat: 'christmas', name: '甜心圣诞拐杖', note: '甜粉底+清新绿+蓝绿', colors: ['#DF828E', '#6DB888', '#DF828E', '#58B4B0', '#DF828E', '#6DB888', '#FFF8F3'] },
+      // 黑蓝金 / 蓝金白色系
+      { id: 'c38', cat: 'bluegold', name: '星空暗夜黑蓝金', note: '曜石黑+藏青+香槟金', colors: ['#1E1E22', '#26466D', '#1E1E22', '#DEC484', '#1E1E22', '#26466D', '#2B2B30'] },
+      { id: 'c39', cat: 'bluegold', name: '孔雀蓝黑金', note: '炭黑+孔雀蓝+亮金', colors: ['#222226', '#2D6F8E', '#222226', '#E8B84B', '#222226', '#2D6F8E', '#C9A24D'] },
+      { id: 'c40', cat: 'bluegold', name: '低饱和灰蓝黑金', note: '烟熏黑+雾蓝+哑金', colors: ['#363336', '#6B8299', '#363336', '#CBB07A', '#363336', '#6B8299', '#363336'] },
+      { id: 'c41', cat: 'bluegold', name: '深海蓝金黑边', note: '深蓝底+黑条+香槟金', colors: ['#23435E', '#1E1E22', '#23435E', '#DEC484', '#23435E', '#1E1E22', '#1E1E22'] },
+      { id: 'c42', cat: 'bluegold', name: '法式蓝金奶白', note: '柔雾蓝+香槟金+奶白', colors: ['#5A7D9A', '#DEC484', '#5A7D9A', '#FAF6EE', '#5A7D9A', '#DEC484', '#FAF6EE'] },
+      { id: 'c43', cat: 'bluegold', name: '海盐蓝金白茶', note: '浅海盐蓝+奶白+麦金', colors: ['#8BAAC4', '#FFFDF8', '#8BAAC4', '#D6B872', '#8BAAC4', '#FFFDF8', '#FFFDF8'] },
+      { id: 'c44', cat: 'bluegold', name: '皇家藏青金白', note: '藏青+金黄+奶霜白', colors: ['#26466D', '#D9B24C', '#26466D', '#FAF6EE', '#26466D', '#D9B24C', '#EAE4D7'] },
+      { id: 'c45', cat: 'bluegold', name: '青花瓷金边', note: '奶白底+青花蓝+淡金', colors: ['#F5F2EB', '#3B6E9C', '#F5F2EB', '#DEC484', '#F5F2EB', '#3B6E9C', '#3B6E9C'] }
+    ];
+
+    const YARN_CATEGORIES = [
+      { id: 'all', name: '全部' },
+      { id: 'brown', name: '大地棕咖' },
+      { id: 'cream', name: '奶白黑灰' },
+      { id: 'pink', name: '红粉紫调' },
+      { id: 'blue', name: '海盐蓝绿' },
+      { id: 'warm', name: '焦糖彩虹' }
+    ];
+
+    const YARN_SWATCHES = [
+      { hex: '#332118', name: '深黑咖', cat: 'brown' },
+      { hex: '#5C321E', name: '咖啡棕', cat: 'brown' },
+      { hex: '#7C4D33', name: '烤栗棕', cat: 'brown' },
+      { hex: '#9E7356', name: '奶茶棕', cat: 'brown' },
+      { hex: '#B39278', name: '浅摩卡', cat: 'brown' },
+      { hex: '#5A464C', name: '可可灰', cat: 'brown' },
+      { hex: '#FFFDF8', name: '纯奶白', cat: 'cream' },
+      { hex: '#EAE6DC', name: '奶霜白', cat: 'cream' },
+      { hex: '#ECE8DD', name: '米白色', cat: 'cream' },
+      { hex: '#D8C7AE', name: '燕麦色', cat: 'cream' },
+      { hex: '#B9B6AD', name: '浅暖灰', cat: 'cream' },
+      { hex: '#8E8B82', name: '高级灰', cat: 'cream' },
+      { hex: '#F5DCE0', name: '樱花粉', cat: 'pink' },
+      { hex: '#E295A4', name: '草莓粉', cat: 'pink' },
+      { hex: '#D88A94', name: '干枯玫瑰', cat: 'pink' },
+      { hex: '#B35D64', name: '豆沙红', cat: 'pink' },
+      { hex: '#D9B8C4', name: '藕荷粉', cat: 'pink' },
+      { hex: '#8C7A9B', name: '芋泥紫', cat: 'pink' },
+      { hex: '#A8C3D4', name: '海盐蓝', cat: 'blue' },
+      { hex: '#7CA5C4', name: '雾霾天蓝', cat: 'blue' },
+      { hex: '#7A9BC0', name: '柔雾蓝', cat: 'blue' },
+      { hex: '#386F8A', name: '深海青蓝', cat: 'blue' },
+      { hex: '#2D6F8E', name: '孔雀蓝', cat: 'blue' },
+      { hex: '#4E6146', name: '抹茶绿', cat: 'blue' },
+      { hex: '#7D8F82', name: '鼠尾草绿', cat: 'blue' },
+      { hex: '#879E82', name: '牛油果绿', cat: 'blue' },
+      { hex: '#E8B86D', name: '奶酪黄', cat: 'warm' },
+      { hex: '#C99E48', name: '姜黄色', cat: 'warm' },
+      { hex: '#A4844C', name: '焦糖驼', cat: 'warm' },
+      { hex: '#C68B59', name: '肉桂橘', cat: 'warm' },
+      { hex: '#D97B48', name: '南瓜橘', cat: 'warm' },
+      { hex: '#B86B52', name: '陶土红', cat: 'warm' },
+      { hex: '#1E1E22', name: '曜石黑', cat: 'cream' },
+      { hex: '#2F2F35', name: '炭灰色', cat: 'cream' },
+      { hex: '#C82333', name: '正红色', cat: 'pink' },
+      { hex: '#7D1B2A', name: '车厘子', cat: 'pink' },
+      { hex: '#A92B38', name: '酒红色', cat: 'pink' },
+      { hex: '#8B5CF6', name: '薰衣紫', cat: 'pink' },
+      { hex: '#F2C94C', name: '明黄色', cat: 'warm' },
+      { hex: '#EB8A3E', name: '活力橙', cat: 'warm' },
+      { hex: '#56A86C', name: '青草绿', cat: 'blue' },
+      { hex: '#4A8FE2', name: '晴空蓝', cat: 'blue' },
+      { hex: '#234F36', name: '圣诞松绿', cat: 'blue' },
+      { hex: '#DEC484', name: '香槟金', cat: 'warm' },
+      { hex: '#9B4D54', name: '豆沙暗红', cat: 'pink' },
+      { hex: '#363336', name: '烟熏炭黑', cat: 'cream' },
+      { hex: '#26466D', name: '深海藏青', cat: 'blue' },
+      { hex: '#A8D8B9', name: '薄荷浅绿', cat: 'blue' },
+      { hex: '#4EA8A0', name: '清新蓝绿', cat: 'blue' }
+    ];
+
+    const BG_STYLES = {
+      fleece: { label: '羊羔毛', bg: 'radial-gradient(circle at 30% 30%, #F7F1E8, #E6DACA)', exportBg: '#EFE7DA' },
+      cream: { label: '米白布', bg: '#FDFBF7', exportBg: '#FDFBF7' },
+      linen: { label: '亚麻灰', bg: '#E3DFD7', exportBg: '#E3DFD7' },
+      walnut: { label: '胡桃木', bg: 'radial-gradient(circle at 50% 40%, #4A382D, #2C2019)', exportBg: '#3A2B22' }
+    };
+
+    // ====== App State ======
+    let state = {
+      rings: JSON.parse(JSON.stringify(USER_PRESETS[0].rings)),
+      activeRingIndex: 0,
+      symmetryMode: true,
+      ruffleCount: 24,
+      bgKey: 'fleece',
+      swatchCategory: 'all',
+      presetCategory: 'all',
+      savedPalettes: []
+    };
+
+    try {
+      const saved = localStorage.getItem('scrunchie_saved_palettes_v1');
+      if (saved) state.savedPalettes = JSON.parse(saved);
+    } catch (e) {}
+
+    // ====== Helper Functions ======
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function shadeColor(hex, percent) {
+      const { r, g, b } = hexToRgb(hex);
+      const amt = Math.round(2.55 * percent);
+      const R = Math.max(0, Math.min(255, r + amt));
+      const G = Math.max(0, Math.min(255, g + amt));
+      const B = Math.max(0, Math.min(255, b + amt));
+      return `rgb(${R}, ${G}, ${B})`;
+    }
+
+    function getRingRoleLabel(idx, total) {
+      if (idx === 0) return '中心底圈';
+      if (idx === total - 1) return '外圈花边';
+      if (total === 7) {
+        const map = ['中心底圈', '点缀条纹', '过渡底色', '核心跳色', '过渡底色', '呼应条纹', '外圈花边'];
+        return map[idx];
+      }
+      if (idx === Math.floor(total / 2)) return '中心跳色';
+      return `第 ${idx + 1} 圈`;
+    }
+
+    function setRingColor(index, hex) {
+      if (index < 0 || index >= state.rings.length) {
+        showToast('请先选中要改色的圈层');
+        return;
+      }
+      if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+      const upper = hex.toUpperCase();
+      state.rings[index].color = upper;
+
+      if (state.symmetryMode && state.rings.length === 7) {
+        if (index === 0 || index === 2 || index === 4) {
+          state.rings[0].color = upper;
+          state.rings[2].color = upper;
+          state.rings[4].color = upper;
+        } else if (index === 1 || index === 5) {
+          state.rings[1].color = upper;
+          state.rings[5].color = upper;
+        }
+      } else if (state.symmetryMode && state.rings.length >= 5) {
+        const innerMax = state.rings.length - 2;
+        if (index <= innerMax) {
+          const mirrorIdx = innerMax - index;
+          if (mirrorIdx >= 0 && mirrorIdx <= innerMax) {
+            state.rings[mirrorIdx].color = upper;
+          }
+        }
+      }
+      renderAll();
+    }
+
+    // ====== Canvas Scrunchie Renderer ======
+    const canvas = document.getElementById('scrunchieCanvas');
+    const ctx = canvas.getContext('2d');
+    let ringRadiiCache = [];
+
+    function drawScrunchie(targetCtx, size, rings, ruffleCount, activeIdx, highlightActive = true) {
+      targetCtx.clearRect(0, 0, size, size);
+      const cx = size / 2;
+      const cy = size / 2;
+      const maxR = size * 0.45;
+      const holeR = size * 0.11;
+
+      const totalWidth = rings.reduce((sum, r) => sum + r.width, 0);
+      const availableR = maxR - holeR;
+
+      let currentR = holeR;
+      const bands = rings.map((ring, idx) => {
+        const bandThickness = (ring.width / totalWidth) * availableR;
+        const inner = currentR;
+        const outer = currentR + bandThickness;
+        currentR = outer;
+        return { ...ring, idx, inner, outer };
+      });
+      ringRadiiCache = bands;
+
+      // Soft drop shadow
+      targetCtx.save();
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy + size * 0.012, maxR * 0.96, 0, Math.PI * 2);
+      targetCtx.fillStyle = 'rgba(40, 25, 15, 0.14)';
+      targetCtx.filter = 'blur(10px)';
+      targetCtx.fill();
+      targetCtx.restore();
+
+      const steps = 360;
+      for (let b = bands.length - 1; b >= 0; b--) {
+        const band = bands[b];
+        const isLast = b === bands.length - 1;
+        const ampBase = (band.outer - band.inner) * 0.18;
+        const waveAmp = isLast ? size * 0.018 : Math.min(ampBase, size * 0.012);
+
+        targetCtx.save();
+        targetCtx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const theta = (i / steps) * Math.PI * 2;
+          const ruffle = Math.sin(theta * ruffleCount) * waveAmp
+                       + Math.sin(theta * (ruffleCount * 0.5) + 1.2) * (waveAmp * 0.35);
+          const r = band.outer + ruffle;
+          const x = cx + Math.cos(theta) * r;
+          const y = cy + Math.sin(theta) * r;
+          if (i === 0) targetCtx.moveTo(x, y);
+          else targetCtx.lineTo(x, y);
+        }
+        targetCtx.closePath();
+
+        targetCtx.fillStyle = band.color;
+        targetCtx.shadowColor = 'rgba(0,0,0,0.16)';
+        targetCtx.shadowBlur = size * 0.01;
+        targetCtx.shadowOffsetY = size * 0.004;
+        targetCtx.fill();
+        targetCtx.shadowColor = 'transparent';
+
+        targetCtx.clip();
+
+        // Radial crochet stitches
+        const stitchCount = Math.round(ruffleCount * 4.5);
+        for (let s = 0; s < stitchCount; s++) {
+          const theta = (s / stitchCount) * Math.PI * 2;
+          const pleatPhase = Math.sin(theta * ruffleCount);
+          const rStart = Math.max(holeR * 0.9, band.inner - size * 0.01);
+          const rEnd = band.outer + waveAmp * 1.4;
+
+          targetCtx.beginPath();
+          targetCtx.moveTo(cx + Math.cos(theta) * rStart, cy + Math.sin(theta) * rStart);
+          targetCtx.lineTo(cx + Math.cos(theta) * rEnd, cy + Math.sin(theta) * rEnd);
+          targetCtx.lineWidth = Math.max(1, size * 0.003);
+          targetCtx.strokeStyle = pleatPhase > 0 ? 'rgba(255,255,255,0.13)' : 'rgba(0,0,0,0.14)';
+          targetCtx.stroke();
+        }
+
+        // Pleat fold shading
+        for (let p = 0; p < ruffleCount; p++) {
+          const theta = (p / ruffleCount) * Math.PI * 2;
+          targetCtx.beginPath();
+          targetCtx.moveTo(cx, cy);
+          targetCtx.arc(cx, cy, band.outer + waveAmp * 1.6, theta, theta + Math.PI / ruffleCount);
+          targetCtx.closePath();
+          targetCtx.fillStyle = 'rgba(0, 0, 0, 0.07)';
+          targetCtx.fill();
+        }
+
+        targetCtx.restore();
+      }
+
+      // Inner elastic wrap
+      targetCtx.save();
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy, holeR + size * 0.015, 0, Math.PI * 2);
+      targetCtx.fillStyle = shadeColor(bands[0].color, -10);
+      targetCtx.fill();
+
+      const innerStitches = 48;
+      for (let i = 0; i < innerStitches; i++) {
+        const theta = (i / innerStitches) * Math.PI * 2;
+        targetCtx.beginPath();
+        targetCtx.moveTo(cx + Math.cos(theta) * (holeR * 0.88), cy + Math.sin(theta) * (holeR * 0.88));
+        targetCtx.lineTo(cx + Math.cos(theta) * (holeR + size * 0.016), cy + Math.sin(theta) * (holeR + size * 0.016));
+        targetCtx.lineWidth = Math.max(1, size * 0.0025);
+        targetCtx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.18)';
+        targetCtx.stroke();
+      }
+
+      targetCtx.globalCompositeOperation = 'destination-out';
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy, holeR * 0.88, 0, Math.PI * 2);
+      targetCtx.fill();
+      targetCtx.restore();
+
+      targetCtx.save();
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy, holeR * 0.88, 0, Math.PI * 2);
+      targetCtx.lineWidth = size * 0.008;
+      targetCtx.strokeStyle = 'rgba(0,0,0,0.12)';
+      targetCtx.stroke();
+      targetCtx.restore();
+
+      // Crisp dual-contrast selection border around the active ring
+      if (highlightActive && activeIdx >= 0 && activeIdx < bands.length) {
+        const activeBand = bands[activeIdx];
+        const getWaveAmp = (idx) => {
+          const bd = bands[idx];
+          const isLast = idx === bands.length - 1;
+          const ampBase = (bd.outer - bd.inner) * 0.18;
+          return isLast ? size * 0.018 : Math.min(ampBase, size * 0.012);
+        };
+        const traceWavyRing = (radius, amp) => {
+          targetCtx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const theta = (i / steps) * Math.PI * 2;
+            const ruffle = amp > 0
+              ? Math.sin(theta * ruffleCount) * amp + Math.sin(theta * (ruffleCount * 0.5) + 1.2) * (amp * 0.35)
+              : 0;
+            const r = radius + ruffle;
+            const x = cx + Math.cos(theta) * r;
+            const y = cy + Math.sin(theta) * r;
+            if (i === 0) targetCtx.moveTo(x, y);
+            else targetCtx.lineTo(x, y);
+          }
+          targetCtx.closePath();
+        };
+
+        const outerAmp = getWaveAmp(activeIdx);
+        const innerRadius = activeIdx === 0 ? holeR * 0.90 : bands[activeIdx - 1].outer;
+        const innerAmp = activeIdx === 0 ? 0 : getWaveAmp(activeIdx - 1);
+
+        targetCtx.save();
+        targetCtx.lineJoin = 'round';
+        targetCtx.lineCap = 'round';
+
+        // 1. Center delicate semi-transparent dashed circle inside the selected ring
+        targetCtx.beginPath();
+        targetCtx.arc(cx, cy, (activeBand.inner + activeBand.outer) / 2, 0, Math.PI * 2);
+        targetCtx.lineWidth = Math.max(1.2, size * 0.0028);
+        targetCtx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
+        targetCtx.setLineDash([Math.max(3, size * 0.009), Math.max(3, size * 0.009)]);
+        targetCtx.stroke();
+
+        // 2. Thin solid semi-transparent boundary lines around the selected ring
+        targetCtx.setLineDash([]);
+        targetCtx.strokeStyle = 'rgba(255, 253, 248, 0.78)';
+        targetCtx.lineWidth = Math.max(1, size * 0.0022);
+        targetCtx.shadowColor = 'rgba(61, 46, 36, 0.32)';
+        targetCtx.shadowBlur = 2.5;
+
+        traceWavyRing(activeBand.outer, outerAmp);
+        targetCtx.stroke();
+        traceWavyRing(innerRadius, innerAmp);
+        targetCtx.stroke();
+
+        targetCtx.restore();
+      }
+    }
+
+    function renderCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const displaySize = Math.min(rect.width || 400, rect.height || 400);
+      const pixelSize = Math.round(displaySize * dpr);
+      if (canvas.width !== pixelSize || canvas.height !== pixelSize) {
+        canvas.width = pixelSize;
+        canvas.height = pixelSize;
+      }
+      drawScrunchie(ctx, pixelSize, state.rings, state.ruffleCount, state.activeRingIndex, true);
+    }
+
+    canvas.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const x = (e.clientX - rect.left) * dpr;
+      const y = (e.clientY - rect.top) * dpr;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const dist = Math.hypot(x - cx, y - cy);
+
+      const hit = ringRadiiCache.find(b => dist >= b.inner && dist <= b.outer);
+      state.activeRingIndex = hit ? hit.idx : -1;
+      renderAll();
+    });
+
+    document.getElementById('canvasStage').addEventListener('click', () => {
+      if (state.activeRingIndex !== -1) {
+        state.activeRingIndex = -1;
+        renderAll();
+      }
+    });
+
+    // ====== UI Renderers ======
+    function renderRingsList() {
+      const container = document.getElementById('ringList');
+      const total = state.rings.length;
+      const activeRing = state.activeRingIndex >= 0 ? state.rings[state.activeRingIndex] : null;
+      document.getElementById('activeRingBadge').textContent = activeRing
+        ? `第 ${state.activeRingIndex + 1} 圈 · ${getRingRoleLabel(state.activeRingIndex, total)}`
+        : '未选中圈层';
+
+      if (activeRing) {
+        document.getElementById('customColorPicker').value = activeRing.color;
+        document.getElementById('customHexInput').value = activeRing.color;
+      }
+
+      container.innerHTML = state.rings.map((ring, idx) => {
+        const isActive = idx === state.activeRingIndex;
+        const role = getRingRoleLabel(idx, total);
+        return `
+          <div data-idx="${idx}" class="ring-row flex items-center justify-between gap-2 p-2 rounded-xl border cursor-pointer ${isActive ? 'bg-[#FAF4EC] border-[#B86B52] shadow-sm' : 'bg-[#FCF9F5] border-[#EAE2D6] hover:border-[#D5C8B8]'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${isActive ? 'bg-[#5C321E] text-white' : 'bg-[#EAE2D6] text-[#6E5B4E]'}">${idx + 1}</span>
+              <span class="w-7 h-7 rounded-lg border border-black/10 shadow-inner shrink-0" style="background-color: ${ring.color};"></span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-[#3D2E24] truncate">${role}</div>
+                <div class="text-[11px] font-mono text-[#8A7566]">${ring.color}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="flex items-center bg-white rounded-lg border border-[#E2D6C8] p-0.5 text-[11px]">
+                <button type="button" data-action="w-thin" data-idx="${idx}" class="px-1.5 py-0.5 rounded ${ring.width <= 1.0 ? 'bg-[#5C321E] text-white' : 'text-[#6E5B4E] hover:bg-[#F5EFE6]'}">细</button>
+                <button type="button" data-action="w-med" data-idx="${idx}" class="px-1.5 py-0.5 rounded ${ring.width > 1.0 && ring.width < 1.8 ? 'bg-[#5C321E] text-white' : 'text-[#6E5B4E] hover:bg-[#F5EFE6]'}">中</button>
+                <button type="button" data-action="w-wide" data-idx="${idx}" class="px-1.5 py-0.5 rounded ${ring.width >= 1.8 ? 'bg-[#5C321E] text-white' : 'text-[#6E5B4E] hover:bg-[#F5EFE6]'}">宽</button>
+              </div>
+              ${total > 3 ? `
+                <button type="button" data-action="remove" data-idx="${idx}" class="p-1 text-[#8A7566] hover:text-[#B84A39] rounded" title="删除此圈">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSwatches() {
+      const tabsEl = document.getElementById('swatchTabs');
+      tabsEl.innerHTML = YARN_CATEGORIES.map(cat => {
+        const active = state.swatchCategory === cat.id;
+        return `<button type="button" data-cat="${cat.id}" class="cat-btn px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${active ? 'bg-[#5C321E] text-white' : 'bg-[#F5EFE6] text-[#6E5B4E] hover:bg-[#EAE0D3]'}">${cat.name}</button>`;
+      }).join('');
+
+      const gridEl = document.getElementById('swatchGrid');
+      const filtered = state.swatchCategory === 'all'
+        ? YARN_SWATCHES
+        : YARN_SWATCHES.filter(s => s.cat === state.swatchCategory);
+
+      const currentHex = state.activeRingIndex >= 0 ? state.rings[state.activeRingIndex].color.toUpperCase() : '';
+      gridEl.innerHTML = filtered.map(sw => {
+        const selected = sw.hex.toUpperCase() === currentHex;
+        return `
+          <button type="button" data-hex="${sw.hex}" title="${sw.name} (${sw.hex})" class="yarn-swatch group flex flex-col items-center gap-1 focus:outline-none">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 shadow-sm ${selected ? 'border-[#5C321E] ring-2 ring-[#B86B52]/40' : 'border-black/10'}" style="background-color: ${sw.hex};"></span>
+            <span class="text-[10px] text-[#6E5B4E] truncate max-w-full">${sw.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getAllPalettes() {
+      const mine = USER_PRESETS.map(p => ({
+        id: p.id,
+        cat: 'mine',
+        isMine: true,
+        name: p.name,
+        note: p.note,
+        colors: p.rings.map(r => r.color),
+        rings: p.rings
+      }));
+      return [...mine, ...CURATED_PRESETS];
+    }
+
+    function renderPresets() {
+      const tabsHtml = PRESET_CATEGORIES.map(cat => {
+        const active = state.presetCategory === cat.id;
+        return `<button type="button" data-pcat="${cat.id}" class="pcat-btn px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${active ? 'bg-[#5C321E] text-white' : 'bg-[#F5EFE6] text-[#6E5B4E] hover:bg-[#EAE0D3]'}">${cat.name}</button>`;
+      }).join('');
+
+      document.getElementById('presetFilterTabs').innerHTML = tabsHtml;
+      document.getElementById('overlayFilterTabs').innerHTML = tabsHtml;
+
+      const allPalettes = getAllPalettes();
+      const filtered = state.presetCategory === 'all'
+        ? allPalettes
+        : allPalettes.filter(p => p.cat === state.presetCategory);
+
+      const cardsHtml = filtered.map(p => `
+        <button type="button" data-palette-id="${p.id}" class="text-left p-2.5 rounded-xl border ${p.isMine ? 'border-[#DEC9B6] bg-[#FAF4EC]' : 'border-[#E8E0D5] bg-[#FCF9F5]'} hover:border-[#B86B52] hover:bg-[#FAF4EC] transition-all">
+          <div class="flex items-center justify-between gap-1 mb-2">
+            <span class="text-xs font-semibold text-[#3D2E24] truncate">${p.name}</span>
+            ${p.isMine ? '<span class="shrink-0 text-[10px] px-1.5 py-0.2 rounded bg-[#5C321E] text-white">经典</span>' : ''}
+          </div>
+          <div class="flex items-center gap-1">
+            ${p.colors.map(c => `<span class="h-3 flex-1 rounded-sm border border-black/10" style="background-color: ${c};"></span>`).join('')}
+          </div>
+        </button>
+      `).join('');
+      document.getElementById('paletteGrid').innerHTML = cardsHtml;
+      document.getElementById('overlayPaletteGrid').innerHTML = cardsHtml;
+    }
+
+    function renderSaved() {
+      const grid = document.getElementById('savedGrid');
+      document.getElementById('savedCount').textContent = state.savedPalettes.length;
+
+      if (state.savedPalettes.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-6 text-center text-xs text-[#8A7566] bg-[#FCF9F5] rounded-xl border border-dashed border-[#DFD4C6]">
+            暂无收藏，点击预览区「收藏」即可保存
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = state.savedPalettes.map((item, idx) => `
+        <div class="p-3 rounded-xl border border-[#E8E0D5] bg-[#FCF9F5] flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#3D2E24] truncate">${item.name}</span>
+            <span class="text-[10px] text-[#8A7566]">${item.rings.length} 圈</span>
+          </div>
+          <div class="flex items-center gap-1">
+            ${item.rings.map(r => `<span class="h-5 flex-1 rounded border border-black/10" title="${r.color}" style="background-color: ${r.color};"></span>`).join('')}
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" data-apply-saved="${idx}" class="text-xs font-medium text-[#5C321E] hover:underline">应用</button>
+            <button type="button" data-del-saved="${idx}" class="text-xs text-[#8A7566] hover:text-[#B84A39]">删除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderCanvas();
+      renderRingsList();
+      renderSwatches();
+      renderSaved();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ====== Event Listeners ======
+    document.getElementById('ringList').addEventListener('click', (e) => {
+      const actionBtn = e.target.closest('button[data-action]');
+      if (actionBtn) {
+        e.stopPropagation();
+        const idx = parseInt(actionBtn.dataset.idx, 10);
+        const action = actionBtn.dataset.action;
+        if (action === 'w-thin') state.rings[idx].width = 0.9;
+        if (action === 'w-med') state.rings[idx].width = 1.4;
+        if (action === 'w-wide') state.rings[idx].width = 2.2;
+        if (action === 'remove' && state.rings.length > 3) {
+          state.rings.splice(idx, 1);
+          if (state.activeRingIndex >= state.rings.length) {
+            state.activeRingIndex = state.rings.length - 1;
+          }
+        }
+        renderAll();
+        return;
+      }
+
+      const row = e.target.closest('.ring-row');
+      if (row) {
+        state.activeRingIndex = parseInt(row.dataset.idx, 10);
+        renderAll();
+      }
+    });
+
+    document.getElementById('swatchTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      state.swatchCategory = btn.dataset.cat;
+      renderSwatches();
+    });
+
+    document.getElementById('swatchGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-hex]');
+      if (!btn) return;
+      setRingColor(state.activeRingIndex, btn.dataset.hex);
+    });
+
+    document.getElementById('customColorPicker').addEventListener('input', (e) => {
+      setRingColor(state.activeRingIndex, e.target.value);
+    });
+
+    document.getElementById('customHexInput').addEventListener('change', (e) => {
+      let val = e.target.value.trim();
+      if (!val.startsWith('#')) val = '#' + val;
+      if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+        setRingColor(state.activeRingIndex, val);
+      } else {
+        if (state.activeRingIndex >= 0) {
+          e.target.value = state.rings[state.activeRingIndex].color;
+        }
+        showToast('请输入 6 位色号，如 #5C321E');
+      }
+    });
+
+    const paletteSection = document.getElementById('paletteSection');
+    const paletteOverlay = document.getElementById('paletteOverlay');
+    let overlayTimer = null;
+
+    function openPaletteOverlay() {
+      clearTimeout(overlayTimer);
+      paletteOverlay.classList.remove('hidden');
+    }
+
+    function closePaletteOverlay() {
+      clearTimeout(overlayTimer);
+      paletteOverlay.classList.add('hidden');
+    }
+
+    function applyPaletteById(id) {
+      const preset = getAllPalettes().find(p => p.id === id);
+      if (!preset) return;
+      if (preset.rings) {
+        state.rings = JSON.parse(JSON.stringify(preset.rings));
+      } else {
+        state.rings = preset.colors.map((c, idx) => ({
+          color: c,
+          label: getRingRoleLabel(idx, preset.colors.length),
+          width: idx === 0 ? 2.2 : idx === preset.colors.length - 1 ? 1.4 : 0.95
+        }));
+      }
+      state.activeRingIndex = 0;
+      renderAll();
+      showToast(`已载入「${preset.name}」`);
+    }
+
+    document.getElementById('paletteGrid').addEventListener('mouseover', (e) => {
+      const card = e.target.closest('button[data-palette-id]');
+      if (!card) return;
+      clearTimeout(overlayTimer);
+      overlayTimer = setTimeout(openPaletteOverlay, 90);
+    });
+
+    paletteSection.addEventListener('mouseleave', () => {
+      closePaletteOverlay();
+    });
+
+    document.getElementById('btnCloseOverlay').addEventListener('click', closePaletteOverlay);
+
+    ['presetFilterTabs', 'overlayFilterTabs'].forEach(tabId => {
+      document.getElementById(tabId).addEventListener('click', (e) => {
+        const btn = e.target.closest('.pcat-btn');
+        if (!btn) return;
+        state.presetCategory = btn.dataset.pcat;
+        renderPresets();
+      });
+    });
+
+    document.getElementById('paletteGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-palette-id]');
+      if (btn) applyPaletteById(btn.dataset.paletteId);
+    });
+
+    document.getElementById('overlayPaletteGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-palette-id]');
+      if (btn) applyPaletteById(btn.dataset.paletteId);
+    });
+
+    document.getElementById('btnSymmetry').addEventListener('click', () => {
+      state.symmetryMode = !state.symmetryMode;
+      const btn = document.getElementById('btnSymmetry');
+      const knob = document.getElementById('symmetryKnob');
+      const hint = document.getElementById('symmetryHint');
+      btn.setAttribute('aria-checked', String(state.symmetryMode));
+      if (state.symmetryMode) {
+        btn.classList.remove('bg-[#D5C8B8]');
+        btn.classList.add('bg-[#5C321E]');
+        knob.style.transform = 'translateX(18px)';
+        hint.textContent = '第 1 圈联动 3/5 圈，第 2 圈联动 6 圈';
+      } else {
+        btn.classList.remove('bg-[#5C321E]');
+        btn.classList.add('bg-[#D5C8B8]');
+        knob.style.transform = 'translateX(3px)';
+        hint.textContent = '每圈颜色独立调整';
+      }
+    });
+
+    document.getElementById('btnRandom').addEventListener('click', () => {
+      const bases = YARN_SWATCHES.filter(s => s.cat === 'brown' || s.cat === 'cream' || s.cat === 'blue');
+      const accents = YARN_SWATCHES.filter(s => s.cat === 'pink' || s.cat === 'blue' || s.cat === 'warm');
+      const trims = YARN_SWATCHES.filter(s => s.cat === 'cream');
+
+      const base = bases[Math.floor(Math.random() * bases.length)].hex;
+      const acc1 = accents[Math.floor(Math.random() * accents.length)].hex;
+      let acc2 = accents[Math.floor(Math.random() * accents.length)].hex;
+      if (acc2 === acc1) acc2 = trims[Math.floor(Math.random() * trims.length)].hex;
+      const trim = trims[Math.floor(Math.random() * trims.length)].hex;
+
+      if (state.rings.length === 7) {
+        const pattern = [base, acc1, base, acc2, base, acc1, trim];
+        state.rings.forEach((r, i) => r.color = pattern[i]);
+      } else {
+        state.rings.forEach((r, i) => {
+          if (i === state.rings.length - 1) r.color = trim;
+          else if (i % 2 === 0) r.color = base;
+          else r.color = i === Math.floor(state.rings.length / 2) ? acc2 : acc1;
+        });
+      }
+      renderAll();
+      showToast('已换一组灵感配色');
+    });
+
+    document.getElementById('btnReverseOrder').addEventListener('click', () => {
+      const colors = state.rings.map(r => r.color).reverse();
+      state.rings.forEach((r, i) => r.color = colors[i]);
+      renderAll();
+      showToast('已反转内外圈颜色');
+    });
+
+    document.getElementById('ruffleRange').addEventListener('input', (e) => {
+      state.ruffleCount = parseInt(e.target.value, 10);
+      document.getElementById('ruffleVal').textContent = state.ruffleCount;
+      renderCanvas();
+    });
+
+    document.getElementById('bgButtons').addEventListener('click', (e) => {
+      const btn = e.target.closest('.bg-btn');
+      if (!btn) return;
+      state.bgKey = btn.dataset.bg;
+      document.getElementById('canvasStage').style.background = BG_STYLES[state.bgKey].bg;
+      document.querySelectorAll('.bg-btn').forEach(b => {
+        const active = b.dataset.bg === state.bgKey;
+        b.className = active
+          ? 'bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#5C321E] bg-[#5C321E] text-white'
+          : 'bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]';
+      });
+    });
+
+    document.getElementById('btnPreset7').addEventListener('click', () => {
+      state.rings = JSON.parse(JSON.stringify(USER_PRESETS[0].rings));
+      state.activeRingIndex = 0;
+      renderAll();
+    });
+
+    document.getElementById('btnPreset5').addEventListener('click', () => {
+      state.rings = [
+        { color: state.rings[0]?.color || '#5C321E', label: '中心底圈', width: 2.2 },
+        { color: state.rings[1]?.color || '#D88A94', label: '点缀条纹', width: 1.0 },
+        { color: state.rings[3]?.color || '#7CA5C4', label: '核心跳色', width: 1.1 },
+        { color: state.rings[1]?.color || '#D88A94', label: '呼应条纹', width: 1.0 },
+        { color: state.rings[state.rings.length - 1]?.color || '#D8C7AE', label: '外圈花边', width: 1.4 }
+      ];
+      state.activeRingIndex = 0;
+      renderAll();
+    });
+
+    document.getElementById('btnAddRing').addEventListener('click', () => {
+      if (state.rings.length >= 9) {
+        showToast('最多支持 9 圈');
+        return;
+      }
+      const newBand = { color: state.rings[0].color, label: '新增条纹', width: 1.0 };
+      state.rings.splice(state.rings.length - 1, 0, newBand);
+      state.activeRingIndex = state.rings.length - 2;
+      renderAll();
+    });
+
+    document.getElementById('btnSave').addEventListener('click', () => {
+      const idx = state.savedPalettes.length + 1;
+      state.savedPalettes.unshift({
+        name: `搭配方案 #${idx}`,
+        rings: JSON.parse(JSON.stringify(state.rings)),
+        savedAt: Date.now()
+      });
+      try {
+        localStorage.setItem('scrunchie_saved_palettes_v1', JSON.stringify(state.savedPalettes));
+      } catch (e) {}
+      renderSaved();
+      showToast('已收藏配色');
+    });
+
+    document.getElementById('savedGrid').addEventListener('click', (e) => {
+      const applyBtn = e.target.closest('button[data-apply-saved]');
+      if (applyBtn) {
+        const idx = parseInt(applyBtn.dataset.applySaved, 10);
+        state.rings = JSON.parse(JSON.stringify(state.savedPalettes[idx].rings));
+        state.activeRingIndex = 0;
+        renderAll();
+        showToast(`已应用「${state.savedPalettes[idx].name}」`);
+        return;
+      }
+      const delBtn = e.target.closest('button[data-del-saved]');
+      if (delBtn) {
+        const idx = parseInt(delBtn.dataset.delSaved, 10);
+        state.savedPalettes.splice(idx, 1);
+        try {
+          localStorage.setItem('scrunchie_saved_palettes_v1', JSON.stringify(state.savedPalettes));
+        } catch (e) {}
+        renderSaved();
+        showToast('已删除收藏');
+      }
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const out = document.createElement('canvas');
+      out.width = 900;
+      out.height = 1120;
+      const octx = out.getContext('2d');
+
+      octx.fillStyle = '#FAF7F2';
+      octx.fillRect(0, 0, out.width, out.height);
+
+      octx.fillStyle = '#3D2E24';
+      octx.font = 'bold 34px Inter, PingFang SC, sans-serif';
+      octx.fillText('钩织发圈配色卡', 60, 76);
+      octx.fillStyle = '#8A7566';
+      octx.font = '20px Inter, PingFang SC, sans-serif';
+      octx.fillText(`共 ${state.rings.length} 圈`, 60, 112);
+
+      octx.fillStyle = BG_STYLES[state.bgKey].exportBg;
+      octx.beginPath();
+      octx.roundRect(60, 145, 780, 560, 28);
+      octx.fill();
+
+      const scCanvas = document.createElement('canvas');
+      scCanvas.width = 520;
+      scCanvas.height = 520;
+      drawScrunchie(scCanvas.getContext('2d'), 520, state.rings, state.ruffleCount, -1, false);
+      octx.drawImage(scCanvas, (900 - 520) / 2, 165);
+
+      octx.fillStyle = '#3D2E24';
+      octx.font = 'bold 22px Inter, PingFang SC, sans-serif';
+      octx.fillText('各圈色号（从里到外）', 60, 755);
+
+      const chipW = 180;
+      const chipH = 120;
+      state.rings.forEach((ring, i) => {
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        const x = 60 + col * (chipW + 20);
+        const y = 785 + row * (chipH + 18);
+
+        octx.fillStyle = '#FFFFFF';
+        octx.strokeStyle = '#E8E0D5';
+        octx.lineWidth = 2;
+        octx.beginPath();
+        octx.roundRect(x, y, chipW, chipH, 16);
+        octx.fill();
+        octx.stroke();
+
+        octx.fillStyle = ring.color;
+        octx.beginPath();
+        octx.roundRect(x + 14, y + 14, chipW - 28, 50, 10);
+        octx.fill();
+
+        octx.fillStyle = '#3D2E24';
+        octx.font = 'bold 16px Inter, PingFang SC, sans-serif';
+        octx.fillText(`${i + 1}. ${getRingRoleLabel(i, state.rings.length)}`, x + 14, y + 88);
+
+        octx.fillStyle = '#8A7566';
+        octx.font = '15px monospace';
+        octx.fillText(ring.color, x + 14, y + 109);
+      });
+
+      const link = document.createElement('a');
+      link.download = `发圈配色卡_${Date.now()}.png`;
+      link.href = out.toDataURL('image/png');
+      link.click();
+      showToast('配色卡已导出');
+    });
+
+    function buildShareUrl() {
+      const params = new URLSearchParams();
+      params.set('c', state.rings.map(r => r.color.replace('#', '')).join(','));
+      params.set('w', state.rings.map(r => r.width).join(','));
+      params.set('r', String(state.ruffleCount));
+      params.set('bg', state.bgKey);
+      const baseUrl = window.location.href.split('?')[0];
+      return `${baseUrl}?${params.toString()}`;
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('btnShareLink').addEventListener('click', async () => {
+      const url = buildShareUrl();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          copyTextFallback(url);
+        }
+      } catch (e) {
+        copyTextFallback(url);
+      }
+      showToast('已复制配色链接');
+    });
+
+    function initFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const cStr = params.get('c');
+        if (cStr) {
+          const colors = cStr.split(',').map(x => '#' + x.trim().replace('#', '').toUpperCase())
+            .filter(x => /^#[0-9A-F]{6}$/.test(x));
+          if (colors.length >= 3 && colors.length <= 9) {
+            const wArr = (params.get('w') || '').split(',').map(Number);
+            state.rings = colors.map((col, idx) => {
+              const parsedW = wArr[idx];
+              const width = (parsedW >= 0.5 && parsedW <= 3.0)
+                ? parsedW
+                : (idx === 0 ? 2.2 : idx === colors.length - 1 ? 1.4 : 0.95);
+              return { color: col, label: getRingRoleLabel(idx, colors.length), width };
+            });
+            state.activeRingIndex = 0;
+          }
+        }
+        const rVal = parseInt(params.get('r'), 10);
+        if (rVal >= 10 && rVal <= 36) {
+          state.ruffleCount = rVal;
+          document.getElementById('ruffleRange').value = rVal;
+          document.getElementById('ruffleVal').textContent = rVal;
+        }
+        const bgVal = params.get('bg');
+        if (bgVal && BG_STYLES[bgVal]) {
+          state.bgKey = bgVal;
+          document.getElementById('canvasStage').style.background = BG_STYLES[bgVal].bg;
+          document.querySelectorAll('.bg-btn').forEach(b => {
+            const active = b.dataset.bg === bgVal;
+            b.className = active
+              ? 'bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#5C321E] bg-[#5C321E] text-white'
+              : 'bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]';
+          });
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('resize', renderCanvas);
+
+    initFromUrl();
+    renderPresets();
+    renderAll();
+  </script>
+</body>
+</html>
