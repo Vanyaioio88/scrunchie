@@ -68,8 +68,9 @@
     <!-- Top Full-Width Color Palette Bar (配色盘) with Hover Floating Overlay -->
     <section id="paletteSection" class="relative z-20 bg-white rounded-2xl border border-[#E8E0D5] shadow-sm p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center justify-between lg:justify-start gap-2 w-full lg:w-auto">
           <h2 class="text-sm font-semibold text-[#3D2E24]">配色盘</h2>
+          <button id="btnOpenOverlay" type="button" class="text-[13px] lg:text-[11px] px-3 py-1 lg:px-2 lg:py-0.5 rounded-lg lg:rounded-md border border-[#D5C8B8] lg:border-[#E2D6C8] bg-[#FAF4EC] lg:bg-transparent font-medium lg:font-normal text-[#5C321E] lg:text-[#6E5B4E] hover:bg-[#F5EFE6]">展开</button>
         </div>
         <div id="presetFilterTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
@@ -78,9 +79,9 @@
       <!-- Floating Expanded Palette Overlay (aligned pixel-for-pixel in place) -->
       <div id="paletteOverlay" class="hidden !mt-0 absolute -top-[1px] -left-[1px] -right-[1px] z-40 bg-white rounded-2xl border border-[#D8CBB8] shadow-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center justify-between lg:justify-start gap-2 w-full lg:w-auto">
             <h2 class="text-sm font-semibold text-[#3D2E24]">配色盘</h2>
-            <button id="btnCloseOverlay" type="button" class="text-[11px] px-2 py-0.5 rounded-md border border-[#E2D6C8] text-[#6E5B4E] hover:bg-[#F5EFE6]">收起</button>
+            <button id="btnCloseOverlay" type="button" class="text-[13px] lg:text-[11px] px-3 py-1 lg:px-2 lg:py-0.5 rounded-lg lg:rounded-md border border-[#D5C8B8] lg:border-[#E2D6C8] bg-[#FAF4EC] lg:bg-transparent font-medium lg:font-normal text-[#5C321E] lg:text-[#6E5B4E] hover:bg-[#F5EFE6]">收起</button>
           </div>
           <div id="overlayFilterTabs" class="flex flex-wrap gap-1.5"></div>
         </div>
@@ -99,21 +100,21 @@
               第 1 圈 · 中心底圈
             </span>
           </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button id="btnRandom" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-[#FCF9F5] border border-[#E2D6C8] text-[#3D2E24] hover:bg-[#F5EFE6] transition-colors whitespace-nowrap">
-              <i data-lucide="sparkles" class="w-3 h-3 text-[#B86B52]"></i>
+          <div class="flex items-center gap-1.5 lg:gap-1 shrink-0">
+            <button id="btnRandom" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 lg:px-2 lg:py-1 rounded-lg text-[13px] lg:text-xs font-medium bg-[#FCF9F5] border border-[#E2D6C8] text-[#3D2E24] hover:bg-[#F5EFE6] transition-colors whitespace-nowrap">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 lg:w-3 lg:h-3 text-[#B86B52]"></i>
               <span>灵感</span>
             </button>
-            <button id="btnSave" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-[#FCF9F5] border border-[#E2D6C8] text-[#3D2E24] hover:bg-[#F5EFE6] transition-colors whitespace-nowrap">
-              <i data-lucide="bookmark" class="w-3 h-3 text-[#B86B52]"></i>
+            <button id="btnSave" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 lg:px-2 lg:py-1 rounded-lg text-[13px] lg:text-xs font-medium bg-[#FCF9F5] border border-[#E2D6C8] text-[#3D2E24] hover:bg-[#F5EFE6] transition-colors whitespace-nowrap">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 lg:w-3 lg:h-3 text-[#B86B52]"></i>
               <span>收藏</span>
             </button>
-            <button id="btnShareLink" type="button" title="复制配色分享链接" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-[#FCF9F5] border border-[#E2D6C8] text-[#3D2E24] hover:bg-[#F5EFE6] transition-colors whitespace-nowrap">
-              <i data-lucide="link" class="w-3 h-3 text-[#B86B52]"></i>
+            <button id="btnShareLink" type="button" title="复制配色分享链接" class="inline-flex items-center gap-1 px-2.5 py-1.5 lg:px-2 lg:py-1 rounded-lg text-[13px] lg:text-xs font-medium bg-[#FCF9F5] border border-[#E2D6C8] text-[#3D2E24] hover:bg-[#F5EFE6] transition-colors whitespace-nowrap">
+              <i data-lucide="link" class="w-3.5 h-3.5 lg:w-3 lg:h-3 text-[#B86B52]"></i>
               <span>分享</span>
             </button>
-            <button id="btnExport" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold bg-[#5C321E] border border-[#5C321E] text-[#FAF7F2] hover:bg-[#4A2717] transition-colors shadow-sm whitespace-nowrap">
-              <i data-lucide="download" class="w-3 h-3"></i>
+            <button id="btnExport" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 lg:px-2 lg:py-1 rounded-lg text-[13px] lg:text-xs font-semibold bg-[#5C321E] border border-[#5C321E] text-[#FAF7F2] hover:bg-[#4A2717] transition-colors shadow-sm whitespace-nowrap">
+              <i data-lucide="download" class="w-3.5 h-3.5 lg:w-3 lg:h-3"></i>
               <span>导出</span>
             </button>
           </div>
@@ -126,22 +127,23 @@
 
         <!-- Preview Controls -->
         <div class="p-3.5 bg-[#FCF9F5] border-t border-[#F1EAE0] space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-medium text-[#6E5B4E]">圈数结构:</span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="btnPreset7" class="px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white hover:bg-[#F5EFE6] text-[#3D2E24]">经典7圈对称</button>
-              <button type="button" id="btnPreset5" class="px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white hover:bg-[#F5EFE6] text-[#3D2E24]">简约5圈</button>
-              <button type="button" id="btnAddRing" class="px-2 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white hover:bg-[#F5EFE6] text-[#3D2E24]" title="增加一圈">+1 圈</button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[13px] lg:text-xs font-medium text-[#6E5B4E]">圈数结构:</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnPreset7" class="px-2.5 py-1.5 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#E2D6C8] bg-white hover:bg-[#F5EFE6] text-[#3D2E24]">经典7圈对称</button>
+              <button type="button" id="btnPreset5" class="px-2.5 py-1.5 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#E2D6C8] bg-white hover:bg-[#F5EFE6] text-[#3D2E24]">简约5圈</button>
+              <button type="button" id="btnAddRing" class="px-2.5 py-1.5 lg:px-2 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#E2D6C8] bg-white hover:bg-[#F5EFE6] text-[#3D2E24]" title="增加一圈">+1 圈</button>
+              <button type="button" id="btnRemoveRing" class="px-2.5 py-1.5 lg:px-2 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#E2D6C8] bg-white hover:bg-[#F5EFE6] text-[#3D2E24]" title="减少一圈">-1 圈</button>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-medium text-[#6E5B4E]">拍照背景:</span>
-            <div class="flex items-center gap-1.5" id="bgButtons">
-              <button type="button" data-bg="fleece" class="bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#5C321E] bg-[#5C321E] text-white">羊羔毛</button>
-              <button type="button" data-bg="cream" class="bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]">米白布</button>
-              <button type="button" data-bg="linen" class="bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]">亚麻灰</button>
-              <button type="button" data-bg="walnut" class="bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]">胡桃木</button>
+            <span class="text-[13px] lg:text-xs font-medium text-[#6E5B4E]">拍照背景:</span>
+            <div class="flex flex-wrap items-center gap-1.5" id="bgButtons">
+              <button type="button" data-bg="fleece" class="bg-btn px-2.5 py-1.5 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#5C321E] bg-[#5C321E] text-white">羊羔毛</button>
+              <button type="button" data-bg="cream" class="bg-btn px-2.5 py-1.5 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]">米白布</button>
+              <button type="button" data-bg="linen" class="bg-btn px-2.5 py-1.5 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]">亚麻灰</button>
+              <button type="button" data-bg="walnut" class="bg-btn px-2.5 py-1.5 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]">胡桃木</button>
             </div>
           </div>
 
@@ -165,12 +167,12 @@
             </div>
             <div class="flex items-center gap-3">
               <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-                <span class="text-xs font-medium text-[#5C321E]">联动模式</span>
+                <span class="text-[13px] lg:text-xs font-medium text-[#5C321E]">联动模式</span>
                 <button id="btnSymmetry" type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-[#5C321E] transition-colors duration-200 focus:outline-none">
                   <span id="symmetryKnob" class="inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-white shadow transition-transform duration-200" style="transform: translateX(18px);"></span>
                 </button>
               </label>
-              <button type="button" id="btnReverseOrder" class="text-xs font-medium text-[#5C321E] hover:underline flex items-center gap-1">
+              <button type="button" id="btnReverseOrder" class="text-[13px] lg:text-xs font-medium text-[#5C321E] hover:underline flex items-center gap-1">
                 <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
                 <span>内外反转</span>
               </button>
@@ -219,6 +221,26 @@
   <footer class="max-w-6xl mx-auto px-4 pb-8 pt-2 text-center text-xs text-[#8A7566]">
     Made with <span class="text-[#B86B52]">♥</span> by Vanya · © 2026
   </footer>
+
+  <!-- Mobile Floating Yarn Swatch Picker (hidden on desktop lg+) -->
+  <div id="mobileSwatchBackdrop" class="hidden fixed inset-0 z-40 bg-black/25 lg:hidden"></div>
+  <div id="mobileSwatchSheet" class="hidden fixed inset-x-0 bottom-0 z-50 bg-white rounded-t-2xl border-t border-[#E8E0D5] shadow-2xl p-4 space-y-3 lg:hidden">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="mobileSheetDot" class="w-5 h-5 rounded-full border border-black/15 shrink-0" style="background-color: #5C321E;"></span>
+        <span id="mobileSheetTitle" class="text-sm font-semibold text-[#3D2E24] truncate">第 1 圈 · 中心底圈</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <label class="inline-flex items-center gap-1 text-xs text-[#6E5B4E]">
+          <span>自定义</span>
+          <input id="mobileColorPicker" type="color" value="#5C321E" class="w-6 h-6 rounded cursor-pointer border border-[#E2D6C8] p-0.5 bg-white" />
+        </label>
+        <button id="btnCloseMobileSheet" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-[#5C321E] text-white">完成</button>
+      </div>
+    </div>
+    <div id="mobileSwatchTabs" class="flex flex-wrap gap-1.5"></div>
+    <div id="mobileSwatchGrid" class="grid grid-cols-5 gap-2.5 max-h-[34vh] overflow-y-auto pt-1 pb-2"></div>
+  </div>
 
   <script>
     // ====== Data Definitions ======
@@ -712,6 +734,11 @@
       const hit = ringRadiiCache.find(b => dist >= b.inner && dist <= b.outer);
       state.activeRingIndex = hit ? hit.idx : -1;
       renderAll();
+      if (hit && window.innerWidth < 1024) {
+        openMobileSwatchSheet();
+      } else if (!hit) {
+        closeMobileSwatchSheet();
+      }
     });
 
     document.getElementById('canvasStage').addEventListener('click', () => {
@@ -719,6 +746,7 @@
         state.activeRingIndex = -1;
         renderAll();
       }
+      closeMobileSwatchSheet();
     });
 
     // ====== UI Renderers ======
@@ -750,7 +778,7 @@
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-              <div class="flex items-center bg-white rounded-lg border border-[#E2D6C8] p-0.5 text-[11px]">
+              <div class="flex items-center bg-white rounded-lg border border-[#E2D6C8] p-0.5 text-xs lg:text-[11px]">
                 <button type="button" data-action="w-thin" data-idx="${idx}" class="px-1.5 py-0.5 rounded ${ring.width <= 1.0 ? 'bg-[#5C321E] text-white' : 'text-[#6E5B4E] hover:bg-[#F5EFE6]'}">细</button>
                 <button type="button" data-action="w-med" data-idx="${idx}" class="px-1.5 py-0.5 rounded ${ring.width > 1.0 && ring.width < 1.8 ? 'bg-[#5C321E] text-white' : 'text-[#6E5B4E] hover:bg-[#F5EFE6]'}">中</button>
                 <button type="button" data-action="w-wide" data-idx="${idx}" class="px-1.5 py-0.5 rounded ${ring.width >= 1.8 ? 'bg-[#5C321E] text-white' : 'text-[#6E5B4E] hover:bg-[#F5EFE6]'}">宽</button>
@@ -767,19 +795,20 @@
     }
 
     function renderSwatches() {
-      const tabsEl = document.getElementById('swatchTabs');
-      tabsEl.innerHTML = YARN_CATEGORIES.map(cat => {
+      const tabsHtml = YARN_CATEGORIES.map(cat => {
         const active = state.swatchCategory === cat.id;
-        return `<button type="button" data-cat="${cat.id}" class="cat-btn px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${active ? 'bg-[#5C321E] text-white' : 'bg-[#F5EFE6] text-[#6E5B4E] hover:bg-[#EAE0D3]'}">${cat.name}</button>`;
+        return `<button type="button" data-cat="${cat.id}" class="cat-btn px-3 py-1.5 lg:px-2.5 lg:py-1 rounded-full text-[13px] lg:text-xs font-medium transition-colors ${active ? 'bg-[#5C321E] text-white' : 'bg-[#F5EFE6] text-[#6E5B4E] hover:bg-[#EAE0D3]'}">${cat.name}</button>`;
       }).join('');
 
-      const gridEl = document.getElementById('swatchGrid');
+      document.getElementById('swatchTabs').innerHTML = tabsHtml;
+      document.getElementById('mobileSwatchTabs').innerHTML = tabsHtml;
+
       const filtered = state.swatchCategory === 'all'
         ? YARN_SWATCHES
         : YARN_SWATCHES.filter(s => s.cat === state.swatchCategory);
 
       const currentHex = state.activeRingIndex >= 0 ? state.rings[state.activeRingIndex].color.toUpperCase() : '';
-      gridEl.innerHTML = filtered.map(sw => {
+      const gridHtml = filtered.map(sw => {
         const selected = sw.hex.toUpperCase() === currentHex;
         return `
           <button type="button" data-hex="${sw.hex}" title="${sw.name} (${sw.hex})" class="yarn-swatch group flex flex-col items-center gap-1 focus:outline-none">
@@ -788,6 +817,16 @@
           </button>
         `;
       }).join('');
+
+      document.getElementById('swatchGrid').innerHTML = gridHtml;
+      document.getElementById('mobileSwatchGrid').innerHTML = gridHtml;
+
+      const activeRing = state.activeRingIndex >= 0 ? state.rings[state.activeRingIndex] : null;
+      if (activeRing) {
+        document.getElementById('mobileSheetDot').style.backgroundColor = activeRing.color;
+        document.getElementById('mobileSheetTitle').textContent = `第 ${state.activeRingIndex + 1} 圈 · ${getRingRoleLabel(state.activeRingIndex, state.rings.length)}`;
+        document.getElementById('mobileColorPicker').value = activeRing.color;
+      }
     }
 
     function getAllPalettes() {
@@ -806,7 +845,7 @@
     function renderPresets() {
       const tabsHtml = PRESET_CATEGORIES.map(cat => {
         const active = state.presetCategory === cat.id;
-        return `<button type="button" data-pcat="${cat.id}" class="pcat-btn px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${active ? 'bg-[#5C321E] text-white' : 'bg-[#F5EFE6] text-[#6E5B4E] hover:bg-[#EAE0D3]'}">${cat.name}</button>`;
+        return `<button type="button" data-pcat="${cat.id}" class="pcat-btn px-3 py-1.5 lg:px-2.5 lg:py-1 rounded-full text-[13px] lg:text-[11px] font-medium transition-colors ${active ? 'bg-[#5C321E] text-white' : 'bg-[#F5EFE6] text-[#6E5B4E] hover:bg-[#EAE0D3]'}">${cat.name}</button>`;
       }).join('');
 
       document.getElementById('presetFilterTabs').innerHTML = tabsHtml;
@@ -855,8 +894,8 @@
             ${item.rings.map(r => `<span class="h-5 flex-1 rounded border border-black/10" title="${r.color}" style="background-color: ${r.color};"></span>`).join('')}
           </div>
           <div class="flex items-center justify-between pt-1">
-            <button type="button" data-apply-saved="${idx}" class="text-xs font-medium text-[#5C321E] hover:underline">应用</button>
-            <button type="button" data-del-saved="${idx}" class="text-xs text-[#8A7566] hover:text-[#B84A39]">删除</button>
+            <button type="button" data-apply-saved="${idx}" class="text-sm lg:text-xs font-medium text-[#5C321E] hover:underline">应用</button>
+            <button type="button" data-del-saved="${idx}" class="text-sm lg:text-xs text-[#8A7566] hover:text-[#B84A39]">删除</button>
           </div>
         </div>
       `).join('');
@@ -894,20 +933,45 @@
       if (row) {
         state.activeRingIndex = parseInt(row.dataset.idx, 10);
         renderAll();
+        if (window.innerWidth < 1024) {
+          openMobileSwatchSheet();
+        }
       }
     });
 
-    document.getElementById('swatchTabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('.cat-btn');
-      if (!btn) return;
-      state.swatchCategory = btn.dataset.cat;
-      renderSwatches();
+    function openMobileSwatchSheet() {
+      if (state.activeRingIndex < 0) return;
+      document.getElementById('mobileSwatchBackdrop').classList.remove('hidden');
+      document.getElementById('mobileSwatchSheet').classList.remove('hidden');
+    }
+
+    function closeMobileSwatchSheet() {
+      document.getElementById('mobileSwatchBackdrop').classList.add('hidden');
+      document.getElementById('mobileSwatchSheet').classList.add('hidden');
+    }
+
+    document.getElementById('mobileSwatchBackdrop').addEventListener('click', closeMobileSwatchSheet);
+    document.getElementById('btnCloseMobileSheet').addEventListener('click', closeMobileSwatchSheet);
+
+    ['swatchTabs', 'mobileSwatchTabs'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        state.swatchCategory = btn.dataset.cat;
+        renderSwatches();
+      });
     });
 
-    document.getElementById('swatchGrid').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-hex]');
-      if (!btn) return;
-      setRingColor(state.activeRingIndex, btn.dataset.hex);
+    ['swatchGrid', 'mobileSwatchGrid'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-hex]');
+        if (!btn) return;
+        setRingColor(state.activeRingIndex, btn.dataset.hex);
+      });
+    });
+
+    document.getElementById('mobileColorPicker').addEventListener('input', (e) => {
+      setRingColor(state.activeRingIndex, e.target.value);
     });
 
     document.getElementById('customColorPicker').addEventListener('input', (e) => {
@@ -969,6 +1033,7 @@
       closePaletteOverlay();
     });
 
+    document.getElementById('btnOpenOverlay').addEventListener('click', openPaletteOverlay);
     document.getElementById('btnCloseOverlay').addEventListener('click', closePaletteOverlay);
 
     ['presetFilterTabs', 'overlayFilterTabs'].forEach(tabId => {
@@ -1055,8 +1120,8 @@
       document.querySelectorAll('.bg-btn').forEach(b => {
         const active = b.dataset.bg === state.bgKey;
         b.className = active
-          ? 'bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#5C321E] bg-[#5C321E] text-white'
-          : 'bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]';
+          ? 'bg-btn px-2.5 py-1.5 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#5C321E] bg-[#5C321E] text-white'
+          : 'bg-btn px-2.5 py-1.5 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]';
       });
     });
 
@@ -1086,6 +1151,18 @@
       const newBand = { color: state.rings[0].color, label: '新增条纹', width: 1.0 };
       state.rings.splice(state.rings.length - 1, 0, newBand);
       state.activeRingIndex = state.rings.length - 2;
+      renderAll();
+    });
+
+    document.getElementById('btnRemoveRing').addEventListener('click', () => {
+      if (state.rings.length <= 3) {
+        showToast('最少保留 3 圈');
+        return;
+      }
+      state.rings.splice(state.rings.length - 2, 1);
+      if (state.activeRingIndex >= state.rings.length) {
+        state.activeRingIndex = state.rings.length - 1;
+      }
       renderAll();
     });
 
@@ -1260,8 +1337,8 @@
           document.querySelectorAll('.bg-btn').forEach(b => {
             const active = b.dataset.bg === bgVal;
             b.className = active
-              ? 'bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#5C321E] bg-[#5C321E] text-white'
-              : 'bg-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]';
+              ? 'bg-btn px-2.5 py-1.5 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#5C321E] bg-[#5C321E] text-white'
+              : 'bg-btn px-2.5 py-1.5 lg:py-1 rounded-md text-[13px] lg:text-xs font-medium border border-[#E2D6C8] bg-white text-[#3D2E24]';
           });
         }
       } catch (e) {}
