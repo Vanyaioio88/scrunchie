@@ -252,8 +252,11 @@
     <div class="bg-white w-full max-w-md rounded-2xl border border-[#E8E0D5] shadow-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h3 class="text-base font-bold text-[#3D2E24]">定制这只发圈</h3>
-          <p class="text-xs text-[#8A7566] mt-0.5">纯手工慢织（约 2 天完成一只），确认后安排编织</p>
+          <div class="flex items-center gap-2">
+            <h3 class="text-base font-bold text-[#3D2E24]">定制这只发圈</h3>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#FAF4EC] border border-[#DEC9B6] text-[#B86B52]">¥50 / 只</span>
+          </div>
+          <p class="text-xs text-[#8A7566] mt-0.5">7 圈及以内统一 ¥50 / 只 · 约 2 天慢织，配线确认后动工</p>
         </div>
         <button id="btnCloseOrderModal" type="button" class="p-1 rounded-lg text-[#8A7566] hover:bg-[#F5EFE6] hover:text-[#3D2E24]">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -306,6 +309,34 @@
         <button id="btnCopyOrderEmail" type="button" title="复制接单邮箱" aria-label="复制接单邮箱" class="inline-flex items-center justify-center p-1 rounded border border-[#DEC9B6] bg-[#FAF4EC] text-[#5C321E] hover:bg-[#F2E8DC] transition-colors"><i data-lucide="copy" class="w-3 h-3"></i></button>
         <span>（若未跳转邮箱，可点左侧复制）</span>
       </p>
+    </div>
+  </div>
+
+  <!-- Ring Count Limit Notice Modal (> 7 rings) -->
+  <div id="orderLimitModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-sm rounded-2xl border border-[#E8E0D5] shadow-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-[#FAF4EC] border border-[#DEC9B6] flex items-center justify-center shrink-0">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-[#B86B52]"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#3D2E24]">暂不支持定制此圈数</h3>
+        </div>
+        <button id="btnCloseLimitModal" type="button" class="p-1 rounded-lg text-[#8A7566] hover:bg-[#F5EFE6] hover:text-[#3D2E24]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="orderLimitDesc" class="text-xs text-[#6E5B4E] leading-relaxed">
+        当前发圈为 8 圈。目前仅支持 7 圈及以内的手工定制（统一报价 ¥50 / 只），请删减圈数后再试。
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button id="btnLimitTrim7" type="button" class="px-3 py-2 rounded-xl text-[13px] lg:text-xs font-medium bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC] transition-colors">
+          减至 7 圈
+        </button>
+        <button id="btnLimitOk" type="button" class="px-3 py-2 rounded-xl text-[13px] lg:text-xs font-semibold bg-[#5C321E] text-[#FAF7F2] hover:bg-[#4A2717] transition-colors">
+          知道了
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1416,12 +1447,20 @@
     // ====== Custom Order Modal ======
     const ORDER_EMAIL = 'order@maltose.cc';
 
+    const ORDER_PRICE = 50;
+    const MAX_CUSTOM_RINGS = 7;
+
+    function isInAppBrowser() {
+      return /MicroMessenger|QQ\/|Weibo|xhs/i.test(navigator.userAgent);
+    }
+
     function buildOrderSummaryText() {
       const contact = document.getElementById('orderContact').value.trim();
       const note = document.getElementById('orderNote').value.trim();
       const lines = [
         '你好 Vanya，我想定制这只钩织发圈：',
         '',
+        `【定制报价】¥${ORDER_PRICE} / 只（7 圈及以内统一价）`,
         `【圈数】共 ${state.rings.length} 圈（荷叶边褶皱 ${state.ruffleCount}）`,
         '【各圈色号（从里到外）】'
       ];
@@ -1437,7 +1476,7 @@
     }
 
     function updateOrderModalContent() {
-      document.getElementById('orderRingCount').textContent = `共 ${state.rings.length} 圈`;
+      document.getElementById('orderRingCount').textContent = `共 ${state.rings.length} 圈 · ¥${ORDER_PRICE} / 只`;
       document.getElementById('orderColorBar').innerHTML = state.rings.map(r =>
         `<span class="h-4 flex-1 rounded border border-black/10" style="background-color: ${r.color};"></span>`
       ).join('');
@@ -1446,12 +1485,31 @@
       ).join(' · ');
       document.getElementById('orderShareUrl').textContent = buildShareUrl();
 
-      const subject = encodeURIComponent(`【发圈定制】${state.rings.length}圈配色方案`);
-      const body = encodeURIComponent(buildOrderSummaryText());
-      document.getElementById('btnSendOrderMail').href = `mailto:${ORDER_EMAIL}?subject=${subject}&body=${body}`;
+      if (isInAppBrowser()) {
+        document.getElementById('btnSendOrderMail').href = `mailto:${ORDER_EMAIL}`;
+      } else {
+        const subject = encodeURIComponent(`【发圈定制】${state.rings.length}圈配色方案（¥${ORDER_PRICE}）`);
+        const body = encodeURIComponent(buildOrderSummaryText());
+        document.getElementById('btnSendOrderMail').href = `mailto:${ORDER_EMAIL}?subject=${subject}&body=${body}`;
+      }
+    }
+
+    function openLimitModal() {
+      document.getElementById('orderLimitDesc').textContent =
+        `当前发圈为 ${state.rings.length} 圈。目前仅支持 ${MAX_CUSTOM_RINGS} 圈及以内的手工定制（统一报价 ¥${ORDER_PRICE} / 只），请删减圈数后再试。`;
+      document.getElementById('orderLimitModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeLimitModal() {
+      document.getElementById('orderLimitModal').classList.add('hidden');
     }
 
     function openOrderModal() {
+      if (state.rings.length > MAX_CUSTOM_RINGS) {
+        openLimitModal();
+        return;
+      }
       updateOrderModalContent();
       document.getElementById('customOrderModal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
@@ -1460,6 +1518,39 @@
     function closeOrderModal() {
       document.getElementById('customOrderModal').classList.add('hidden');
     }
+
+    document.getElementById('btnSendOrderMail').addEventListener('click', async () => {
+      const text = buildOrderSummaryText();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          copyTextFallback(text);
+        }
+      } catch (e) {
+        copyTextFallback(text);
+      }
+      if (isInAppBrowser()) {
+        showToast('已复制定制信息，打开邮箱粘贴即可');
+      }
+    });
+
+    document.getElementById('btnCloseLimitModal').addEventListener('click', closeLimitModal);
+    document.getElementById('btnLimitOk').addEventListener('click', closeLimitModal);
+    document.getElementById('orderLimitModal').addEventListener('click', (e) => {
+      if (e.target.id === 'orderLimitModal') closeLimitModal();
+    });
+    document.getElementById('btnLimitTrim7').addEventListener('click', () => {
+      if (state.rings.length > MAX_CUSTOM_RINGS) {
+        state.rings = [...state.rings.slice(0, MAX_CUSTOM_RINGS - 1), state.rings[state.rings.length - 1]];
+        if (state.activeRingIndex >= state.rings.length) {
+          state.activeRingIndex = state.rings.length - 1;
+        }
+        renderAll();
+      }
+      closeLimitModal();
+      openOrderModal();
+    });
 
     document.getElementById('btnCustomOrder').addEventListener('click', openOrderModal);
     document.getElementById('btnCloseOrderModal').addEventListener('click', closeOrderModal);
