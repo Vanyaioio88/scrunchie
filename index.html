@@ -270,7 +270,6 @@
           <span id="orderRingCount" class="text-[#8A7566]">共 7 圈</span>
         </div>
         <div id="orderColorBar" class="flex items-center gap-1"></div>
-        <div id="orderColorList" class="text-[11px] font-mono text-[#6E5B4E] leading-relaxed"></div>
         <div class="pt-1.5 border-t border-[#EAE2D6] space-y-1">
           <div class="flex items-center justify-between text-[11px] text-[#8A7566]">
             <span>配色预览链接（发邮件时会自动带上）</span>
@@ -1480,9 +1479,6 @@
       document.getElementById('orderColorBar').innerHTML = state.rings.map(r =>
         `<span class="h-4 flex-1 rounded border border-black/10" style="background-color: ${r.color};"></span>`
       ).join('');
-      document.getElementById('orderColorList').innerHTML = state.rings.map((r, i) =>
-        `${i + 1}.${getRingRoleLabel(i, state.rings.length)} ${r.color}`
-      ).join(' · ');
       document.getElementById('orderShareUrl').textContent = buildShareUrl();
 
       if (isInAppBrowser()) {
