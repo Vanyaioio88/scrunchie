@@ -254,9 +254,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h3 class="text-base font-bold text-[#3D2E24]">定制这只发圈</h3>
-            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#FAF4EC] border border-[#DEC9B6] text-[#B86B52]">¥50 / 只</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#FAF4EC] border border-[#DEC9B6] text-[#B86B52]">¥129 / 只（包邮）</span>
           </div>
-          <p class="text-xs text-[#8A7566] mt-0.5">7 圈及以内统一 ¥50 / 只 · 约 2 天慢织，配线确认后动工</p>
+          <p class="text-xs text-[#8A7566] mt-0.5">7 圈及以内统一 ¥129 / 只（包邮）· 配线确认后 5 天内寄出，开织后不退换</p>
         </div>
         <button id="btnCloseOrderModal" type="button" class="p-1 rounded-lg text-[#8A7566] hover:bg-[#F5EFE6] hover:text-[#3D2E24]">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -327,7 +327,7 @@
         </button>
       </div>
       <p id="orderLimitDesc" class="text-xs text-[#6E5B4E] leading-relaxed">
-        当前发圈为 8 圈。目前仅支持 7 圈及以内的手工定制（统一报价 ¥50 / 只），请删减圈数后再试。
+        当前发圈为 8 圈。目前仅支持 7 圈及以内的手工定制（统一报价 ¥129 / 只（包邮）），请删减圈数后再试。
       </p>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
         <button id="btnLimitTrim7" type="button" class="px-3 py-2 rounded-xl text-[13px] lg:text-xs font-medium bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC] transition-colors">
@@ -1447,7 +1447,7 @@
     // ====== Custom Order Modal ======
     const ORDER_EMAIL = 'order@maltose.cc';
 
-    const ORDER_PRICE = 50;
+    const ORDER_PRICE = 129;
     const MAX_CUSTOM_RINGS = 7;
 
     function isInAppBrowser() {
@@ -1460,7 +1460,7 @@
       const lines = [
         '你好 Vanya，我想定制这只钩织发圈：',
         '',
-        `【定制报价】¥${ORDER_PRICE} / 只（7 圈及以内统一价）`,
+        `【定制报价】¥${ORDER_PRICE} / 只（包邮，7 圈及以内统一价）`,
         `【圈数】共 ${state.rings.length} 圈（荷叶边褶皱 ${state.ruffleCount}）`,
         '【各圈色号（从里到外）】'
       ];
@@ -1476,7 +1476,7 @@
     }
 
     function updateOrderModalContent() {
-      document.getElementById('orderRingCount').textContent = `共 ${state.rings.length} 圈 · ¥${ORDER_PRICE} / 只`;
+      document.getElementById('orderRingCount').textContent = `共 ${state.rings.length} 圈 · ¥${ORDER_PRICE} / 只（包邮）`;
       document.getElementById('orderColorBar').innerHTML = state.rings.map(r =>
         `<span class="h-4 flex-1 rounded border border-black/10" style="background-color: ${r.color};"></span>`
       ).join('');
@@ -1496,7 +1496,7 @@
 
     function openLimitModal() {
       document.getElementById('orderLimitDesc').textContent =
-        `当前发圈为 ${state.rings.length} 圈。目前仅支持 ${MAX_CUSTOM_RINGS} 圈及以内的手工定制（统一报价 ¥${ORDER_PRICE} / 只），请删减圈数后再试。`;
+        `当前发圈为 ${state.rings.length} 圈。目前仅支持 ${MAX_CUSTOM_RINGS} 圈及以内的手工定制（统一报价 ¥${ORDER_PRICE} / 只（包邮）），请删减圈数后再试。`;
       document.getElementById('orderLimitModal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
     }
