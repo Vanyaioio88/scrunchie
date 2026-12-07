@@ -33,6 +33,20 @@
       background: #D5C8B8;
       border-radius: 9999px;
     }
+    @keyframes agentFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes pastelRainbowFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .agent-pastel-btn {
+      background: linear-gradient(125deg, #F6BCC8, #F7D5A7, #F4E6AC, #BCE0C8, #B2D5EC, #D8C5EC, #F6BCC8);
+      background-size: 240% 240%;
+      animation: agentFloat 3.6s ease-in-out infinite, pastelRainbowFlow 7s ease infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#E8D5C4] selection:text-[#3D2E24]">
@@ -337,6 +351,48 @@
         </button>
       </div>
     </div>
+  </div>
+
+  <!-- Floating AI Agent Button & Drawer -->
+  <button id="btnOpenAgent" type="button" class="agent-pastel-btn fixed bottom-5 right-4 z-40 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/85 text-[#4A2717] text-xs font-bold shadow-[0_8px_24px_rgba(184,107,82,0.22)] hover:brightness-105 transition-all">
+    <svg class="w-4 h-4 text-[#5C321E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M12 14.2c-1.8-1.2-3.2-2.4-3.2-3.9a1.9 1.9 0 0 1 3.2-1.4 1.9 1.9 0 0 1 3.2 1.4c0 1.5-1.4 2.7-3.2 3.9Z"/></svg>
+    <span>小糖 AI</span>
+  </button>
+
+  <div id="agentDrawer" class="hidden fixed bottom-20 right-4 left-4 sm:left-auto sm:w-[375px] z-40 bg-white rounded-2xl border border-[#DEC9B6] shadow-2xl flex flex-col overflow-hidden" style="max-height: 72vh;">
+    <div class="px-4 py-3 bg-[#5C321E] text-[#FAF7F2] flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 rounded-lg bg-[#FAF7F2]/15 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-[#F2C6B4] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M12 14.2c-1.8-1.2-3.2-2.4-3.2-3.9a1.9 1.9 0 0 1 3.2-1.4 1.9 1.9 0 0 1 3.2 1.4c0 1.5-1.4 2.7-3.2 3.9Z"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-bold truncate">小糖 AI · 配色顾问</div>
+          <div class="text-[10px] text-[#E8D5C4] truncate">穿搭选色 · 定制规则咨询</div>
+        </div>
+      </div>
+      <button id="btnCloseAgent" type="button" class="p-1 rounded-lg text-[#E8D5C4] hover:bg-white/10 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="agentMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#FCF9F5] text-xs">
+      <div class="bg-white border border-[#EAE2D6] rounded-2xl rounded-tl-sm p-3 text-[#3D2E24] leading-relaxed shadow-sm space-y-2">
+        <p>嗨～我是小糖 AI！告诉我你的<strong>穿搭颜色、场合或送礼对象</strong>，我帮你挑配色并支持一键预览；也可以直接问我定制价格与工期。</p>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" data-agent-prompt="明天穿白色连衣裙去海边，推荐什么配色？" class="agent-chip px-2.5 py-1 rounded-full text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">白色裙子去海边</button>
+          <button type="button" data-agent-prompt="秋冬穿卡其色风衣，推荐美拉德配色" class="agent-chip px-2.5 py-1 rounded-full text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">秋冬美拉德风衣</button>
+          <button type="button" data-agent-prompt="定制发圈多少钱？几天发货？会有色差吗？" class="agent-chip px-2.5 py-1 rounded-full text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">定制价格与发货</button>
+          <button type="button" data-agent-prompt="想送给喜欢温柔粉色系的闺蜜，帮我搭一款" class="agent-chip px-2.5 py-1 rounded-full text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">送温柔系闺蜜</button>
+        </div>
+      </div>
+    </div>
+
+    <form id="agentForm" class="p-2.5 bg-white border-t border-[#EAE2D6] flex items-center gap-2 shrink-0">
+      <input id="agentInput" type="text" maxlength="500" placeholder="说说你的穿搭或定制问题..." class="flex-1 text-xs px-3 py-2 rounded-xl border border-[#E2D6C8] bg-[#FCF9F5] focus:outline-none focus:border-[#5C321E]" />
+      <button id="btnSendAgent" type="submit" class="inline-flex items-center justify-center px-3 py-2 rounded-xl bg-[#5C321E] text-[#FAF7F2] text-xs font-medium hover:bg-[#4A2717] disabled:opacity-50 transition-colors shrink-0">
+        发送
+      </button>
+    </form>
   </div>
 
 
@@ -1598,6 +1654,149 @@
       }
       showToast('已复制定制信息');
     });
+      // ====== AI Agent Widget ======
+      const AGENT_API_URL = 'https://scrunchie-agent.guiwen-ning.workers.dev';
+      const agentHistory = [];
+      let agentBusy = false;
+
+      const agentDrawer = document.getElementById('agentDrawer');
+      const agentMessages = document.getElementById('agentMessages');
+      const agentInput = document.getElementById('agentInput');
+      const btnSendAgent = document.getElementById('btnSendAgent');
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function applyCustomColors(colors, name) {
+        const widths7 = [2.2, 1.0, 0.9, 1.0, 0.9, 1.0, 1.4];
+        const widths5 = [2.2, 1.0, 1.1, 1.0, 1.4];
+        state.rings = colors.map((c, idx) => ({
+          color: c,
+          label: getRingRoleLabel(idx, colors.length),
+          width: colors.length === 7 ? widths7[idx] : colors.length === 5 ? widths5[idx] : (idx === 0 ? 2.2 : idx === colors.length - 1 ? 1.4 : 0.95)
+        }));
+        state.activeRingIndex = 0;
+        renderAll();
+        showToast(`已预览「${name || '定制配色'}」`);
+      }
+
+      function renderAgentBubble(role, text, actions = []) {
+        const wrapper = document.createElement('div');
+        if (role === 'user') {
+          wrapper.className = 'flex justify-end';
+          wrapper.innerHTML = `<div class="max-w-[85%] bg-[#5C321E] text-[#FAF7F2] rounded-2xl rounded-tr-sm px-3 py-2 leading-relaxed shadow-sm">${escapeHtml(text)}</div>`;
+        } else {
+          wrapper.className = 'flex flex-col items-start gap-2';
+          let html = `<div class="max-w-[92%] bg-white border border-[#EAE2D6] rounded-2xl rounded-tl-sm p-3 text-[#3D2E24] leading-relaxed shadow-sm">${escapeHtml(text).replace(/\n/g, '<br>')}</div>`;
+
+          actions.forEach((act) => {
+            if (act.type === 'recommend_preset') {
+              const preset = getAllPalettes().find(p => p.id === act.preset_id);
+              if (preset) {
+                html += `
+                  <div class="w-full max-w-[92%] bg-[#FAF4EC] border border-[#DEC9B6] rounded-xl p-2.5 space-y-2 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-semibold text-[#3D2E24] truncate">${escapeHtml(preset.name)}</span>
+                      <button type="button" data-agent-apply-preset="${escapeHtml(preset.id)}" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#5C321E] text-[#FAF7F2] text-[11px] font-medium hover:bg-[#4A2717]">一键预览</button>
+                    </div>
+                    <div class="flex items-center gap-1">${preset.colors.map(c => `<span class="h-3.5 flex-1 rounded-sm border border-black/10" style="background-color:${c}"></span>`).join('')}</div>
+                    ${act.reason ? `<p class="text-[11px] text-[#6E5B4E]">${escapeHtml(act.reason)}</p>` : ''}
+                  </div>`;
+              }
+            } else if (act.type === 'design_custom_palette' && Array.isArray(act.colors)) {
+              const encoded = encodeURIComponent(JSON.stringify(act.colors));
+              html += `
+                <div class="w-full max-w-[92%] bg-[#FAF4EC] border border-[#DEC9B6] rounded-xl p-2.5 space-y-2 shadow-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-[#3D2E24] truncate">✨ ${escapeHtml(act.name || '专属定制配色')}</span>
+                    <button type="button" data-agent-apply-colors="${encoded}" data-agent-apply-name="${escapeHtml(act.name || '专属定制配色')}" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#5C321E] text-[#FAF7F2] text-[11px] font-medium hover:bg-[#4A2717]">一键预览</button>
+                  </div>
+                  <div class="flex items-center gap-1">${act.colors.map(c => `<span class="h-3.5 flex-1 rounded-sm border border-black/10" style="background-color:${escapeHtml(c)}"></span>`).join('')}</div>
+                  ${act.reason ? `<p class="text-[11px] text-[#6E5B4E]">${escapeHtml(act.reason)}</p>` : ''}
+                </div>`;
+            } else if (act.type === 'open_custom_order') {
+              html += `
+                <button type="button" data-agent-open-order="1" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#5C321E] text-[#FAF7F2] text-[11px] font-semibold hover:bg-[#4A2717] shadow-sm">
+                  <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                  <span>打开定制下单（¥129 包邮）</span>
+                </button>`;
+            }
+          });
+          wrapper.innerHTML = html;
+        }
+        agentMessages.appendChild(wrapper);
+        agentMessages.scrollTop = agentMessages.scrollHeight;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      async function sendAgentQuery(userText) {
+        const trimmed = userText.trim();
+        if (!trimmed || agentBusy) return;
+        agentBusy = true;
+        btnSendAgent.disabled = true;
+        agentInput.value = '';
+        renderAgentBubble('user', trimmed);
+        agentHistory.push({ role: 'user', content: trimmed });
+
+        const loadingEl = document.createElement('div');
+        loadingEl.className = 'bg-white border border-[#EAE2D6] rounded-2xl rounded-tl-sm px-3 py-2 text-[#8A7566] inline-block shadow-sm';
+        loadingEl.textContent = '正在为你搭配...';
+        agentMessages.appendChild(loadingEl);
+        agentMessages.scrollTop = agentMessages.scrollHeight;
+
+        try {
+          const resp = await fetch(AGENT_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              messages: agentHistory.slice(-10),
+              context: {
+                currentRings: state.rings.map(r => r.color),
+                presets: getAllPalettes().map(p => ({ id: p.id, name: p.name, note: p.note, colors: p.colors })),
+                swatches: YARN_SWATCHES.map(s => ({ name: s.name, hex: s.hex }))
+              }
+            })
+          });
+          const data = await resp.json();
+          loadingEl.remove();
+          if (!resp.ok || data.error) {
+            renderAgentBubble('assistant', data.error || '小助手暂时连接不上，请确认 Cloudflare Worker 与 DeepSeek Key 已配置好。');
+          } else {
+            const reply = data.reply || '为你准备好推荐啦～';
+            agentHistory.push({ role: 'assistant', content: reply });
+            renderAgentBubble('assistant', reply, data.actions || []);
+          }
+        } catch (err) {
+          loadingEl.remove();
+          renderAgentBubble('assistant', '网络请求失败，请检查 Cloudflare Worker 地址或稍后再试。');
+        } finally {
+          agentBusy = false;
+          btnSendAgent.disabled = false;
+        }
+      }
+
+      document.getElementById('btnOpenAgent').addEventListener('click', () => {
+        agentDrawer.classList.toggle('hidden');
+        if (!agentDrawer.classList.contains('hidden')) agentInput.focus();
+      });
+      document.getElementById('btnCloseAgent').addEventListener('click', () => agentDrawer.classList.add('hidden'));
+      document.getElementById('agentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendAgentQuery(agentInput.value);
+      });
+      agentMessages.addEventListener('click', (e) => {
+        const chip = e.target.closest('button[data-agent-prompt]');
+        if (chip) return sendAgentQuery(chip.dataset.agentPrompt);
+        const presetBtn = e.target.closest('button[data-agent-apply-preset]');
+        if (presetBtn) return applyPaletteById(presetBtn.dataset.agentApplyPreset);
+        const customBtn = e.target.closest('button[data-agent-apply-colors]');
+        if (customBtn) {
+          try { applyCustomColors(JSON.parse(decodeURIComponent(customBtn.dataset.agentApplyColors)), customBtn.dataset.agentApplyName); } catch (err) {}
+          return;
+        }
+        if (e.target.closest('button[data-agent-open-order]')) openOrderModal();
+      });
 
     window.addEventListener('resize', renderCanvas);
 
