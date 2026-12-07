@@ -1660,7 +1660,8 @@
       showToast('已复制定制信息');
     });
       // ====== AI Agent Widget ======
-      const AGENT_API_URL = 'https://scrunchie-agent.guiwen-ning.workers.dev';
+      const AGENT_API_URL = 'https://agent.maltose.cc';
+
       const agentHistory = [];
       let agentBusy = false;
 
@@ -1750,9 +1751,13 @@
         agentMessages.appendChild(loadingEl);
         agentMessages.scrollTop = agentMessages.scrollHeight;
 
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 25000);
+
         try {
           const resp = await fetch(AGENT_API_URL, {
             method: 'POST',
+            signal: controller.signal,
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               messages: agentHistory.slice(-10),
@@ -1774,8 +1779,10 @@
           }
         } catch (err) {
           loadingEl.remove();
-          renderAgentBubble('assistant', '网络请求失败，请检查 Cloudflare Worker 地址或稍后再试。');
+          const isTimeout = err && err.name === 'AbortError';
+          renderAgentBubble('assistant', isTimeout ? '小糖 AI 思考有点久超时了，请再点发送试一次～' : '网络请求失败，请检查网络或稍后再试～');
         } finally {
+          clearTimeout(timeoutId);
           agentBusy = false;
           btnSendAgent.disabled = false;
         }
