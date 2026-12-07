@@ -2,12 +2,17 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>麦芽糖 · 钩织发圈配色盘 · Scrunchie Color Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background-color: #FAF7F2;
@@ -218,7 +223,7 @@
         <div class="flex items-center gap-2">
           <label for="customColorPicker" class="text-xs text-[#6E5B4E]">自定义:</label>
           <input id="customColorPicker" type="color" value="#5C321E" class="w-7 h-7 rounded cursor-pointer border border-[#E2D6C8] p-0.5 bg-white" />
-          <input id="customHexInput" type="text" value="#5C321E" maxlength="7" class="w-20 text-xs font-mono px-2 py-1 rounded border border-[#E2D6C8] bg-[#FCF9F5] uppercase focus:outline-none focus:border-[#5C321E]" />
+          <input id="customHexInput" type="text" value="#5C321E" maxlength="7" class="w-24 lg:w-20 text-base lg:text-xs font-mono px-2 py-1 rounded border border-[#E2D6C8] bg-[#FCF9F5] uppercase focus:outline-none focus:border-[#5C321E]" />
         </div>
       </div>
       <div id="swatchGrid" class="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-2.5 pt-1"></div>
@@ -237,7 +242,7 @@
     </section>
   </main>
 
-  <footer class="max-w-6xl mx-auto px-4 pb-8 pt-2 text-center text-xs text-[#8A7566]">
+  <footer class="max-w-6xl mx-auto px-4 pb-20 sm:pb-8 pt-2 text-center text-xs text-[#8A7566]">
     Made with <span class="text-[#B86B52]">♥</span> by Vanya · © 2026
   </footer>
 
@@ -297,11 +302,11 @@
       <div class="space-y-2.5">
         <div>
           <label for="orderContact" class="block text-xs font-medium text-[#3D2E24] mb-1">你的称呼 / 联系方式（选填）</label>
-          <input id="orderContact" type="text" placeholder="如：小红书昵称 / 微信号，方便回复你" class="w-full text-xs px-3 py-2 rounded-lg border border-[#E2D6C8] bg-[#FCF9F5] focus:outline-none focus:border-[#5C321E]" />
+          <input id="orderContact" type="text" placeholder="如：小红书昵称 / 微信号，方便回复你" class="w-full text-base lg:text-xs px-3 py-2 rounded-lg border border-[#E2D6C8] bg-[#FCF9F5] focus:outline-none focus:border-[#5C321E]" />
         </div>
         <div>
           <label for="orderNote" class="block text-xs font-medium text-[#3D2E24] mb-1">定制备注（选填）</label>
-          <textarea id="orderNote" rows="2" placeholder="如：皮筋松紧偏好、想要更蓬松的荷叶边等" class="w-full text-xs px-3 py-2 rounded-lg border border-[#E2D6C8] bg-[#FCF9F5] focus:outline-none focus:border-[#5C321E] resize-none"></textarea>
+          <textarea id="orderNote" rows="2" placeholder="如：皮筋松紧偏好、想要更蓬松的荷叶边等" class="w-full text-base lg:text-xs px-3 py-2 rounded-lg border border-[#E2D6C8] bg-[#FCF9F5] focus:outline-none focus:border-[#5C321E] resize-none"></textarea>
         </div>
       </div>
 
@@ -354,13 +359,13 @@
   </div>
 
   <!-- Floating AI Agent Button & Drawer -->
-  <button id="btnOpenAgent" type="button" class="agent-pastel-btn fixed bottom-5 right-4 z-40 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/85 text-[#4A2717] text-xs font-bold shadow-[0_8px_24px_rgba(184,107,82,0.22)] hover:brightness-105 transition-all">
+  <button id="btnOpenAgent" type="button" class="agent-pastel-btn fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 sm:right-4 z-40 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/85 text-[#4A2717] text-xs font-bold shadow-[0_8px_24px_rgba(184,107,82,0.22)] hover:brightness-105 transition-all">
     <svg class="w-4 h-4 text-[#5C321E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M12 14.2c-1.8-1.2-3.2-2.4-3.2-3.9a1.9 1.9 0 0 1 3.2-1.4 1.9 1.9 0 0 1 3.2 1.4c0 1.5-1.4 2.7-3.2 3.9Z"/></svg>
     <span>小糖 AI</span>
   </button>
 
-  <div id="agentDrawer" class="hidden fixed bottom-20 right-4 left-4 sm:left-auto sm:w-[375px] z-40 bg-white rounded-2xl border border-[#DEC9B6] shadow-2xl flex flex-col overflow-hidden" style="max-height: 72vh;">
-    <div class="px-4 py-3 bg-[#5C321E] text-[#FAF7F2] flex items-center justify-between gap-2 shrink-0">
+  <div id="agentDrawer" class="hidden fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] inset-x-3 sm:inset-x-auto sm:right-4 sm:w-[375px] max-w-[calc(100vw-1.5rem)] z-40 bg-white rounded-2xl border border-[#DEC9B6] shadow-2xl flex flex-col overflow-hidden" style="max-height: min(72dvh, calc(100dvh - 6.5rem));">
+    <div class="px-3.5 sm:px-4 py-3 bg-[#5C321E] text-[#FAF7F2] flex items-center justify-between gap-2 shrink-0">
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-7 h-7 rounded-lg bg-[#FAF7F2]/15 flex items-center justify-center shrink-0">
           <svg class="w-4 h-4 text-[#F2C6B4] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M12 14.2c-1.8-1.2-3.2-2.4-3.2-3.9a1.9 1.9 0 0 1 3.2-1.4 1.9 1.9 0 0 1 3.2 1.4c0 1.5-1.4 2.7-3.2 3.9Z"/></svg>
@@ -370,26 +375,26 @@
           <div class="text-[10px] text-[#E8D5C4] truncate">穿搭选色 · 定制规则咨询</div>
         </div>
       </div>
-      <button id="btnCloseAgent" type="button" class="p-1 rounded-lg text-[#E8D5C4] hover:bg-white/10 hover:text-white">
+      <button id="btnCloseAgent" type="button" class="p-1 rounded-lg text-[#E8D5C4] hover:bg-white/10 hover:text-white shrink-0">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
 
-    <div id="agentMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#FCF9F5] text-xs">
+    <div id="agentMessages" class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-3.5 space-y-3 bg-[#FCF9F5] text-[13px] sm:text-xs">
       <div class="bg-white border border-[#EAE2D6] rounded-2xl rounded-tl-sm p-3 text-[#3D2E24] leading-relaxed shadow-sm space-y-2">
         <p>嗨～我是小糖 AI！告诉我你的<strong>穿搭颜色、场合或送礼对象</strong>，我帮你挑配色并支持一键预览；也可以直接问我定制价格与工期。</p>
         <div class="flex flex-wrap gap-1.5 pt-1">
-          <button type="button" data-agent-prompt="明天穿白色连衣裙去海边，推荐什么配色？" class="agent-chip px-2.5 py-1 rounded-full text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">白色裙子去海边</button>
-          <button type="button" data-agent-prompt="秋冬穿卡其色风衣，推荐美拉德配色" class="agent-chip px-2.5 py-1 rounded-full text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">秋冬美拉德风衣</button>
-          <button type="button" data-agent-prompt="定制发圈多少钱？几天发货？会有色差吗？" class="agent-chip px-2.5 py-1 rounded-full text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">定制价格与发货</button>
-          <button type="button" data-agent-prompt="想送给喜欢温柔粉色系的闺蜜，帮我搭一款" class="agent-chip px-2.5 py-1 rounded-full text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">送温柔系闺蜜</button>
+          <button type="button" data-agent-prompt="明天穿白色连衣裙去海边，推荐什么配色？" class="agent-chip px-2.5 py-1 rounded-full text-xs sm:text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">白色裙子去海边</button>
+          <button type="button" data-agent-prompt="秋冬穿卡其色风衣，推荐美拉德配色" class="agent-chip px-2.5 py-1 rounded-full text-xs sm:text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">秋冬美拉德风衣</button>
+          <button type="button" data-agent-prompt="定制发圈多少钱？几天发货？会有色差吗？" class="agent-chip px-2.5 py-1 rounded-full text-xs sm:text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">定制价格与发货</button>
+          <button type="button" data-agent-prompt="想送给喜欢温柔粉色系的闺蜜，帮我搭一款" class="agent-chip px-2.5 py-1 rounded-full text-xs sm:text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">送温柔系闺蜜</button>
         </div>
       </div>
     </div>
 
     <form id="agentForm" class="p-2.5 bg-white border-t border-[#EAE2D6] flex items-center gap-2 shrink-0">
-      <input id="agentInput" type="text" maxlength="500" placeholder="说说你的穿搭或定制问题..." class="flex-1 text-xs px-3 py-2 rounded-xl border border-[#E2D6C8] bg-[#FCF9F5] focus:outline-none focus:border-[#5C321E]" />
-      <button id="btnSendAgent" type="submit" class="inline-flex items-center justify-center px-3 py-2 rounded-xl bg-[#5C321E] text-[#FAF7F2] text-xs font-medium hover:bg-[#4A2717] disabled:opacity-50 transition-colors shrink-0">
+      <input id="agentInput" type="text" maxlength="500" placeholder="说说你的穿搭或定制问题..." class="flex-1 min-w-0 text-base lg:text-xs px-3 py-2 rounded-xl border border-[#E2D6C8] bg-[#FCF9F5] focus:outline-none focus:border-[#5C321E]" />
+      <button id="btnSendAgent" type="submit" class="inline-flex items-center justify-center px-3.5 py-2.5 sm:px-3 sm:py-2 rounded-xl bg-[#5C321E] text-[#FAF7F2] text-sm sm:text-xs font-medium hover:bg-[#4A2717] disabled:opacity-50 transition-colors shrink-0">
         发送
       </button>
     </form>
@@ -1778,7 +1783,7 @@
 
       document.getElementById('btnOpenAgent').addEventListener('click', () => {
         agentDrawer.classList.toggle('hidden');
-        if (!agentDrawer.classList.contains('hidden')) agentInput.focus();
+        if (!agentDrawer.classList.contains('hidden') && window.innerWidth >= 1024) agentInput.focus();
       });
       document.getElementById('btnCloseAgent').addEventListener('click', () => agentDrawer.classList.add('hidden'));
       document.getElementById('agentForm').addEventListener('submit', (e) => {
