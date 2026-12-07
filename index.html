@@ -38,6 +38,13 @@
       background: #D5C8B8;
       border-radius: 9999px;
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
     @keyframes agentFloat {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-4px); }
@@ -76,11 +83,15 @@
           <p class="text-xs text-[#8A7566]">挑选喜欢的颜色，织出心动发圈</p>
         </div>
       </div>
+      <nav class="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center p-1 rounded-xl bg-[#F3ECE2] border border-[#E5DACB]" aria-label="页面切换">
+        <button id="navStudio" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-[#5C321E] text-[#FAF7F2] shadow-sm text-center">配色盘</button>
+        <button id="navStitches" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-[#6E5B4E] hover:text-[#3D2E24] text-center">钩织针法</button>
+      </nav>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main class="max-w-6xl mx-auto px-4 py-5 landscape:py-3 lg:py-5 space-y-5 landscape:space-y-3.5 lg:space-y-5">
+  <main id="studioView" class="max-w-6xl mx-auto px-4 py-5 landscape:py-3 lg:py-5 space-y-5 landscape:space-y-3.5 lg:space-y-5">
 
     <!-- Top Full-Width Color Palette Bar (配色盘) with Hover Floating Overlay -->
     <section id="paletteSection" class="relative z-20 bg-white rounded-2xl border border-[#E8E0D5] shadow-sm p-4 landscape:p-3 lg:p-4 space-y-3 landscape:space-y-2 lg:space-y-3">
@@ -89,7 +100,7 @@
           <h2 class="text-sm font-semibold text-[#3D2E24]">配色盘</h2>
           <button id="btnOpenOverlay" type="button" class="text-[13px] landscape:text-[11px] lg:text-[11px] px-3 py-1 landscape:px-2 landscape:py-0.5 lg:px-2 lg:py-0.5 rounded-lg landscape:rounded-md lg:rounded-md border border-[#D5C8B8] landscape:border-[#E2D6C8] lg:border-[#E2D6C8] bg-[#FAF4EC] landscape:bg-transparent lg:bg-transparent font-medium landscape:font-normal lg:font-normal text-[#5C321E] landscape:text-[#6E5B4E] lg:text-[#6E5B4E] hover:bg-[#F5EFE6]">展开</button>
         </div>
-        <div id="presetFilterTabs" class="flex flex-wrap gap-1.5"></div>
+        <div id="presetFilterTabs" class="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible w-full lg:w-auto pb-0.5 lg:pb-0"></div>
       </div>
       <div id="paletteGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 max-h-[74px] overflow-y-auto pr-1"></div>
 
@@ -242,6 +253,48 @@
     </section>
   </main>
 
+  <!-- Crochet Stitches Guide View -->
+  <section id="stitchesView" class="hidden max-w-6xl mx-auto px-4 py-5 landscape:py-3 lg:py-5 space-y-5">
+    <!-- Intro & Texture Color Switcher -->
+    <div class="bg-white rounded-2xl border border-[#E8E0D5] shadow-sm p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-base sm:text-lg font-bold text-[#3D2E24]">基础钩织针法图鉴</h2>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FAF4EC] border border-[#DEC9B6] text-[#B86B52]">8 大新手必学针法</span>
+          </div>
+          <p class="text-xs text-[#8A7566] leading-relaxed">从起针、连接、四大主力针法到加减塑形，看懂步骤、图解符号与大致纹路，小白照着就能钩出一只完整发圈。</p>
+        </div>
+        <div class="w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-start gap-2 bg-[#FCF9F5] border border-[#EAE2D6] rounded-xl px-3 py-2">
+          <span class="text-xs font-medium text-[#6E5B4E] whitespace-nowrap">纹路线色:</span>
+          <div id="stitchColorPicker" class="flex items-center gap-2 sm:gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Stitch Group Filter Tabs -->
+      <div id="stitchFilterTabs" class="flex flex-wrap gap-1.5"></div>
+
+      <!-- Quick Comparison Strip -->
+      <div id="stitchCompareGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+      <div class="p-3 rounded-xl bg-[#FAF4EC] border border-[#EAE0D2] text-xs text-[#5C321E] leading-relaxed flex items-start gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4 text-[#B86B52] shrink-0 mt-0.5"></i>
+        <span><strong>发圈钩织小规律：</strong>中心包皮筋通常用<strong>短针</strong>固定更牢固；中间过渡圈可用<strong>中长针 / 长针</strong>；外圈荷叶边用<strong>长针或长长针</strong>加针，褶皱会特别蓬松灵动。</span>
+      </div>
+    </div>
+
+    <!-- 4 Detailed Stitch Cards -->
+    <div id="stitchCardGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+    <!-- Back to Color Studio CTA -->
+    <div class="text-center pt-1">
+      <button id="btnBackToStudio" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#5C321E] text-[#FAF7F2] text-xs font-semibold hover:bg-[#4A2717] transition-colors shadow-sm">
+        <span>回到配色盘，挑一组喜欢的配色</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </section>
+
   <footer class="max-w-6xl mx-auto px-4 pb-20 sm:pb-8 pt-2 text-center text-xs text-[#8A7566]">
     Made with <span class="text-[#B86B52]">♥</span> by Vanya · © 2026
   </footer>
@@ -372,7 +425,7 @@
         </div>
         <div class="min-w-0">
           <div class="text-xs font-bold truncate">小糖 AI · 配色顾问</div>
-          <div class="text-[10px] text-[#E8D5C4] truncate">穿搭选色 · 定制规则咨询</div>
+          <div class="text-[10px] text-[#E8D5C4] truncate">穿搭选色 · 钩织针法 · 定制咨询</div>
         </div>
       </div>
       <button id="btnCloseAgent" type="button" class="p-1 rounded-lg text-[#E8D5C4] hover:bg-white/10 hover:text-white shrink-0">
@@ -382,18 +435,19 @@
 
     <div id="agentMessages" class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-3.5 space-y-3 bg-[#FCF9F5] text-[13px] sm:text-xs">
       <div class="bg-white border border-[#EAE2D6] rounded-2xl rounded-tl-sm p-3 text-[#3D2E24] leading-relaxed shadow-sm space-y-2">
-        <p>嗨～我是小糖 AI！告诉我你的<strong>穿搭颜色、场合或送礼对象</strong>，我帮你挑配色并支持一键预览；也可以直接问我定制价格与工期。</p>
+        <p>嗨～我是小糖 AI！可以问我<strong>穿搭配色</strong>（支持一键预览）、<strong>钩织针法与钩针号数</strong>，或<strong>定制价格与工期</strong>。</p>
         <div class="flex flex-wrap gap-1.5 pt-1">
           <button type="button" data-agent-prompt="明天穿白色连衣裙去海边，推荐什么配色？" class="agent-chip px-2.5 py-1 rounded-full text-xs sm:text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">白色裙子去海边</button>
           <button type="button" data-agent-prompt="秋冬穿卡其色风衣，推荐美拉德配色" class="agent-chip px-2.5 py-1 rounded-full text-xs sm:text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">秋冬美拉德风衣</button>
+          <button type="button" data-agent-prompt="钩织发圈、衣服、玩偶分别应该用几号钩针？" class="agent-chip px-2.5 py-1 rounded-full text-xs sm:text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">发圈/衣服用几号钩针</button>
+          <button type="button" data-agent-prompt="短针、中长针、长针怎么钩？有什么区别？" class="agent-chip px-2.5 py-1 rounded-full text-xs sm:text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">基础针法怎么钩</button>
           <button type="button" data-agent-prompt="定制发圈多少钱？几天发货？会有色差吗？" class="agent-chip px-2.5 py-1 rounded-full text-xs sm:text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">定制价格与发货</button>
-          <button type="button" data-agent-prompt="想送给喜欢温柔粉色系的闺蜜，帮我搭一款" class="agent-chip px-2.5 py-1 rounded-full text-xs sm:text-[11px] bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC]">送温柔系闺蜜</button>
         </div>
       </div>
     </div>
 
     <form id="agentForm" class="p-2.5 bg-white border-t border-[#EAE2D6] flex items-center gap-2 shrink-0">
-      <input id="agentInput" type="text" maxlength="500" placeholder="说说你的穿搭或定制问题..." class="flex-1 min-w-0 text-base lg:text-xs px-3 py-2 rounded-xl border border-[#E2D6C8] bg-[#FCF9F5] focus:outline-none focus:border-[#5C321E]" />
+      <input id="agentInput" type="text" maxlength="500" placeholder="问穿搭配色、钩织针法或定制问题..." class="flex-1 min-w-0 text-base lg:text-xs px-3 py-2 rounded-xl border border-[#E2D6C8] bg-[#FCF9F5] focus:outline-none focus:border-[#5C321E]" />
       <button id="btnSendAgent" type="submit" class="inline-flex items-center justify-center px-3.5 py-2.5 sm:px-3 sm:py-2 rounded-xl bg-[#5C321E] text-[#FAF7F2] text-sm sm:text-xs font-medium hover:bg-[#4A2717] disabled:opacity-50 transition-colors shrink-0">
         发送
       </button>
@@ -450,15 +504,15 @@
 
     const PRESET_CATEGORIES = [
       { id: 'all', name: '全部' },
-      { id: 'mine', name: '经典配色' },
-      { id: 'christmas', name: '圣诞色系' },
-      { id: 'bluegold', name: '黑蓝金 / 蓝金白' },
-      { id: 'rainbow', name: '彩虹色系' },
-      { id: 'maillard', name: '美拉德复古' },
-      { id: 'sweet', name: '甜美奶霜' },
-      { id: 'morandi', name: '莫兰迪温柔' },
-      { id: 'fresh', name: '清新森系' },
-      { id: 'blackred', name: '黑红 / 黑红金' }
+      { id: 'mine', name: '经典' },
+      { id: 'christmas', name: '圣诞' },
+      { id: 'bluegold', name: '蓝金' },
+      { id: 'rainbow', name: '彩虹' },
+      { id: 'maillard', name: '美拉德' },
+      { id: 'sweet', name: '甜美' },
+      { id: 'morandi', name: '莫兰迪' },
+      { id: 'fresh', name: '森系' },
+      { id: 'blackred', name: '黑红' }
     ];
 
     const CURATED_PRESETS = [
@@ -1004,7 +1058,7 @@
     function renderPresets() {
       const tabsHtml = PRESET_CATEGORIES.map(cat => {
         const active = state.presetCategory === cat.id;
-        return `<button type="button" data-pcat="${cat.id}" class="pcat-btn px-3 py-1.5 lg:px-2.5 lg:py-1 rounded-full text-[13px] lg:text-[11px] font-medium transition-colors ${active ? 'bg-[#5C321E] text-white' : 'bg-[#F5EFE6] text-[#6E5B4E] hover:bg-[#EAE0D3]'}">${cat.name}</button>`;
+        return `<button type="button" data-pcat="${cat.id}" class="pcat-btn shrink-0 whitespace-nowrap px-3 py-1 lg:px-2.5 lg:py-1 rounded-full text-xs lg:text-[11px] font-medium transition-colors ${active ? 'bg-[#5C321E] text-white' : 'bg-[#F5EFE6] text-[#6E5B4E] hover:bg-[#EAE0D3]'}">${cat.name}</button>`;
       }).join('');
 
       document.getElementById('presetFilterTabs').innerHTML = tabsHtml;
@@ -1812,9 +1866,709 @@
 
     window.addEventListener('resize', renderCanvas);
 
+    // ====== Crochet Stitches Guide ======
+    const STITCH_PREVIEW_COLORS = [
+      { hex: '#D88A94', name: '干枯玫瑰' },
+      { hex: '#D8C7AE', name: '燕麦色' },
+      { hex: '#7CA5C4', name: '海盐蓝' },
+      { hex: '#6A8D73', name: '抹茶绿' },
+      { hex: '#C68B59', name: '肉桂橘' },
+      { hex: '#5C321E', name: '咖啡棕' }
+    ];
+
+    const STITCH_GROUPS = [
+      { id: 'all', name: '全部 (8)' },
+      { id: 'start', name: '起针与连接' },
+      { id: 'core', name: '四大主力针' },
+      { id: 'shape', name: '加减塑形' }
+    ];
+
+    const STITCH_GUIDES = [
+      {
+        id: 'ch',
+        group: 'start',
+        name: '锁针（辫子针）',
+        en: 'Chain Stitch · ch',
+        symbol: 'CH',
+        symbolSvg: '<svg viewBox="0 0 40 48" class="w-9 h-11 text-[#5C321E]" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><ellipse cx="20" cy="24" rx="11" ry="6.5"/></svg>',
+        turningChain: '起针 / 起立针',
+        yarnOvers: '每次绕线 1 圈',
+        heightRatio: '基础底链',
+        heightBars: 1,
+        density: '轻巧有弹性',
+        textureNote: '像一串整齐的麻花小辫子，正面能清晰看到一节节连续的 V 字纹路。',
+        scrunchieUse: '所有钩织的第一步！用来做每圈开头的起立针，或起头编织带子。',
+        steps: [
+          '先打一个活结套在钩针上，留出适中松紧的线圈。',
+          '钩针由下往上<strong>绕线 1 圈</strong>，用钩头勾住毛线。',
+          '将绕上的毛线直接从针上的线圈中<strong>拉出</strong>，完成 1 个锁针。',
+          '重复“绕线 → 拉出”，即可连成一串整齐的辫子。'
+        ]
+      },
+      {
+        id: 'sl',
+        group: 'start',
+        name: '引拔针',
+        en: 'Slip Stitch · sl st',
+        symbol: 'SL',
+        symbolSvg: '<svg viewBox="0 0 40 48" class="w-9 h-11 text-[#5C321E]" fill="currentColor"><circle cx="20" cy="24" r="5.5"/></svg>',
+        turningChain: '无高度',
+        yarnOvers: '不绕线直接穿入',
+        heightRatio: '0× 高度',
+        heightBars: 1,
+        density: '紧贴平滑',
+        textureNote: '几乎不增加高度，在织物边缘形成一道细密平整的装饰辫子缝。',
+        scrunchieUse: '圈织发圈必备！每一圈钩完都要用引拔针把首尾连成闭合圆环。',
+        steps: [
+          '钩针<strong>不绕线</strong>，直接穿入目标针目（通常是本圈第 1 针）。',
+          '绕线勾住毛线，将其带出针目。',
+          '<strong>不要停顿</strong>，顺势直接拉过钩针上原有的线圈，完成 1 个引拔针。'
+        ]
+      },
+      {
+        id: 'sc',
+        group: 'core',
+        name: '短针',
+        en: 'Single Crochet · sc',
+        symbol: 'X',
+        symbolSvg: '<svg viewBox="0 0 40 48" class="w-9 h-11 text-[#5C321E]" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="11" y1="15" x2="29" y2="33"/><line x1="29" y1="15" x2="11" y2="33"/></svg>',
+        turningChain: '1 锁针起立',
+        yarnOvers: '不绕线直接入针',
+        heightRatio: '1× 高度',
+        heightBars: 1,
+        density: '紧实密致',
+        textureNote: '针目呈整齐紧密的 V/X 小结，孔隙极小、织片挺括不易变形。',
+        scrunchieUse: '最常用于发圈第 1 圈包裹橡皮筋，或需要利落收边的细条纹。',
+        steps: [
+          '先钩 <strong>1 针锁针</strong>作为起立针（一般不计入本行针数）。',
+          '钩针<strong>不绕线</strong>，直接穿入下一针的 V 字针目下方。',
+          '绕线带出，此时钩针上共有 <strong>2 个线圈</strong>。',
+          '再次绕线，<strong>一次性穿过这 2 个线圈</strong>，完成 1 个短针。'
+        ]
+      },
+      {
+        id: 'hdc',
+        group: 'core',
+        name: '中长针',
+        en: 'Half Double Crochet · hdc',
+        symbol: 'T',
+        symbolSvg: '<svg viewBox="0 0 40 48" class="w-9 h-11 text-[#5C321E]" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="11" y1="11" x2="29" y2="11"/><line x1="20" y1="11" x2="20" y2="39"/></svg>',
+        turningChain: '2 锁针起立',
+        yarnOvers: '入针前绕线 1 圈',
+        heightRatio: '1.5× 高度',
+        heightBars: 2,
+        density: '厚实柔韧',
+        textureNote: '兼具短针的厚实与长针的柔软，行与行之间会带出一道温柔的横向凸纹。',
+        scrunchieUse: '适合发圈中段过渡圈，既有一定宽度又不会露出明显大孔洞。',
+        steps: [
+          '先钩 <strong>2 针锁针</strong>作为起立针。',
+          '钩针先<strong>绕线 1 圈</strong>，再穿入下一针针目。',
+          '绕线带出，此时钩针上共有 <strong>3 个线圈</strong>。',
+          '再次绕线，<strong>一次性穿过全部 3 个线圈</strong>，完成 1 个中长针。'
+        ]
+      },
+      {
+        id: 'dc',
+        group: 'core',
+        name: '长针',
+        en: 'Double Crochet · dc',
+        symbol: 'F',
+        symbolSvg: '<svg viewBox="0 0 40 48" class="w-9 h-11 text-[#5C321E]" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="11" y1="9" x2="29" y2="9"/><line x1="20" y1="9" x2="20" y2="41"/><line x1="13" y1="28" x2="27" y2="21"/></svg>',
+        turningChain: '3 锁针起立',
+        yarnOvers: '入针前绕线 1 圈',
+        heightRatio: '2× 高度',
+        heightBars: 3,
+        density: '疏松垂坠',
+        textureNote: '能看到清晰的竖向立柱纹路，针与针之间有均匀小空隙，手感柔软轻盈。',
+        scrunchieUse: '发圈主力针法！用来钩宽条纹和蓬松荷叶边，出活快、波浪感自然。',
+        steps: [
+          '先钩 <strong>3 针锁针</strong>作为起立针。',
+          '钩针先<strong>绕线 1 圈</strong>，穿入针目并绕线带出，针上有 <strong>3 个线圈</strong>。',
+          '绕线先穿过<strong>前 2 个线圈</strong>（此时针上剩 2 个线圈）。',
+          '再绕线穿过<strong>剩下的 2 个线圈</strong>，完成 1 个长针。'
+        ]
+      },
+      {
+        id: 'tr',
+        group: 'core',
+        name: '长长针',
+        en: 'Treble Crochet · tr',
+        symbol: 'E',
+        symbolSvg: '<svg viewBox="0 0 40 48" class="w-9 h-11 text-[#5C321E]" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="11" y1="7" x2="29" y2="7"/><line x1="20" y1="7" x2="20" y2="43"/><line x1="13" y1="23" x2="27" y2="17"/><line x1="13" y1="32" x2="27" y2="26"/></svg>',
+        turningChain: '4 锁针起立',
+        yarnOvers: '入针前绕线 2 圈',
+        heightRatio: '3× 高度',
+        heightBars: 4,
+        density: '镂空飘逸',
+        textureNote: '立柱修长、纹路呈透气镂空栅格感，垂坠度最高，花边效果很浪漫。',
+        scrunchieUse: '适合大号发圈的夸张荷叶边，或想要蕾丝透气感的外圈花边。',
+        steps: [
+          '先钩 <strong>4 针锁针</strong>作为起立针。',
+          '钩针先<strong>绕线 2 圈</strong>，穿入针目并绕线带出，针上有 <strong>4 个线圈</strong>。',
+          '绕线穿过<strong>前 2 个线圈</strong>（剩 3 个）→ 再绕线穿过<strong>前 2 个线圈</strong>（剩 2 个）。',
+          '最后绕线穿过<strong>剩下的 2 个线圈</strong>，完成 1 个长长针。'
+        ]
+      },
+      {
+        id: 'inc',
+        group: 'shape',
+        name: '加针',
+        en: 'Increase · inc',
+        symbol: 'V',
+        symbolSvg: '<svg viewBox="0 0 40 48" class="w-9 h-11 text-[#5C321E]" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="10,12 20,38 30,12"/></svg>',
+        turningChain: '同针目钩 2 针',
+        yarnOvers: '按当前针法重复',
+        heightRatio: '1 变 2 扩展',
+        heightBars: 2,
+        density: '向外蓬松展开',
+        textureNote: '两个针目从同一个底孔里呈 V 字形散开，让织片自然变宽或起波浪褶皱。',
+        scrunchieUse: '发圈荷叶边的核心秘诀！每针都钩 2 个长针（甚至 3 个），褶皱立刻饱满起来。',
+        steps: [
+          '在当前针目里正常钩完 <strong>第 1 针</strong>（短针或长针均可）。',
+          '<strong>不要换孔</strong>，把钩针再次穿回刚刚同一个针目里。',
+          '在同一个孔里再钩完 <strong>第 2 针</strong>，1 针变 2 针即完成加针。'
+        ]
+      },
+      {
+        id: 'dec',
+        group: 'shape',
+        name: '减针',
+        en: 'Decrease · dec',
+        symbol: 'A',
+        symbolSvg: '<svg viewBox="0 0 40 48" class="w-9 h-11 text-[#5C321E]" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="10,38 20,12 30,38"/></svg>',
+        turningChain: '2 针并 1 针',
+        yarnOvers: '最后一次并收',
+        heightRatio: '2 变 1 收拢',
+        heightBars: 2,
+        density: '向内收紧塑形',
+        textureNote: '相邻两针的顶部合并成 1 个针目，呈现倒 V（∧）收拢纹路，常用于收口。',
+        scrunchieUse: '想让发圈外沿微微内扣、或钩织杯套/玩偶收口时最常用的塑形针法。',
+        steps: [
+          '穿入第 1 个针目，绕线带出（针上有 <strong>2 个线圈</strong>，先不合并）。',
+          '紧接着穿入下 1 个针目，再次绕线带出（此时针上有 <strong>3 个线圈</strong>）。',
+          '绕线<strong>一次性穿过全部 3 个线圈</strong>，2 针并成 1 针即完成减针。'
+        ]
+      }
+    ];
+
+    let stitchPreviewHex = STITCH_PREVIEW_COLORS[0].hex;
+    let stitchFilterGroup = 'all';
+    let currentPage = 'studio';
+
+    function drawStitchTexture(canvasEl, stitchId, hex) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = 260;
+      const h = 128;
+      canvasEl.width = w * dpr;
+      canvasEl.height = h * dpr;
+      const c = canvasEl.getContext('2d');
+      c.scale(dpr, dpr);
+
+      c.fillStyle = '#F7F2EA';
+      c.fillRect(0, 0, w, h);
+
+      const base = hex;
+      const dark = shadeColor(hex, -22);
+      const deep = shadeColor(hex, -36);
+      const light = shadeColor(hex, 18);
+
+      const drawTopBraid = (y, cols, padX) => {
+        const step = (w - padX * 2) / cols;
+        for (let i = 0; i < cols; i++) {
+          const x = padX + i * step + step * 0.5;
+          c.save();
+          c.lineCap = 'round';
+          c.lineWidth = 4.2;
+          c.strokeStyle = dark;
+          c.beginPath();
+          c.moveTo(x - step * 0.42, y + 1.2);
+          c.quadraticCurveTo(x, y - 3.2, x + step * 0.42, y + 1.2);
+          c.stroke();
+
+          c.lineWidth = 2.6;
+          c.strokeStyle = light;
+          c.beginPath();
+          c.moveTo(x - step * 0.36, y);
+          c.quadraticCurveTo(x, y - 3.4, x + step * 0.36, y);
+          c.stroke();
+          c.restore();
+        }
+      };
+
+      if (stitchId === 'ch') {
+        // Two neat horizontal braided chains showing interlocking V loops
+        [44, 84].forEach((cy) => {
+          const links = 8;
+          const padX = 22;
+          const step = (w - padX * 2) / links;
+          for (let i = 0; i < links; i++) {
+            const x = padX + i * step + step * 0.5;
+            c.save();
+            c.lineCap = 'round';
+            // Outer shadow V
+            c.strokeStyle = deep;
+            c.lineWidth = 8.4;
+            c.beginPath();
+            c.moveTo(x - step * 0.46, cy - 5);
+            c.quadraticCurveTo(x, cy - 11, x + step * 0.46, cy);
+            c.moveTo(x - step * 0.46, cy + 5);
+            c.quadraticCurveTo(x, cy + 11, x + step * 0.46, cy);
+            c.stroke();
+            // Base yarn
+            c.strokeStyle = base;
+            c.lineWidth = 5.8;
+            c.stroke();
+            // Top highlight
+            c.strokeStyle = light;
+            c.lineWidth = 2;
+            c.beginPath();
+            c.moveTo(x - step * 0.36, cy - 4.5);
+            c.quadraticCurveTo(x, cy - 9.5, x + step * 0.36, cy - 1);
+            c.stroke();
+            c.restore();
+          }
+        });
+      } else if (stitchId === 'sl') {
+        // Base fabric edge + sleek flat slip-stitch surface seam along the middle
+        const cols = 10;
+        const padX = 16;
+        const colW = (w - padX * 2) / cols;
+        // Subtle base rows above and below the seam
+        c.globalAlpha = 0.48;
+        for (let r = 0; r < 2; r++) {
+          const y = r === 0 ? 28 : 82;
+          for (let i = 0; i < cols; i++) {
+            const x = padX + i * colW + colW * 0.5;
+            c.lineCap = 'round';
+            c.strokeStyle = base;
+            c.lineWidth = 5.2;
+            c.beginPath();
+            c.moveTo(x - 4, y);
+            c.lineTo(x + 2, y + 18);
+            c.stroke();
+          }
+        }
+        c.globalAlpha = 1;
+        // Prominent flat slip-stitch join line in the center
+        const seamY = 64;
+        for (let i = 0; i < cols; i++) {
+          const x = padX + i * colW + colW * 0.5;
+          c.lineCap = 'round';
+          c.strokeStyle = deep;
+          c.lineWidth = 9.2;
+          c.beginPath();
+          c.moveTo(x - colW * 0.45, seamY);
+          c.quadraticCurveTo(x, seamY - 6, x + colW * 0.45, seamY);
+          c.stroke();
+
+          c.strokeStyle = base;
+          c.lineWidth = 6.2;
+          c.stroke();
+
+          c.strokeStyle = light;
+          c.lineWidth = 2.2;
+          c.beginPath();
+          c.moveTo(x - colW * 0.34, seamY - 1);
+          c.quadraticCurveTo(x, seamY - 5.5, x + colW * 0.34, seamY - 1);
+          c.stroke();
+        }
+      } else if (stitchId === 'sc') {
+        const rows = 5;
+        const cols = 10;
+        const padX = 16;
+        const rowH = 20;
+        const startY = 18;
+        const colW = (w - padX * 2) / cols;
+
+        for (let r = 0; r < rows; r++) {
+          const y = startY + r * rowH;
+          for (let i = 0; i < cols; i++) {
+            const x = padX + i * colW + colW * 0.5 + (r % 2 ? 2 : -1);
+            c.lineCap = 'round';
+            c.strokeStyle = deep;
+            c.lineWidth = 6.2;
+            c.beginPath();
+            c.moveTo(x - 6, y + 4);
+            c.lineTo(x + 1, y + rowH - 4);
+            c.moveTo(x + 6, y + 4);
+            c.lineTo(x - 1, y + rowH - 4);
+            c.stroke();
+
+            c.strokeStyle = base;
+            c.lineWidth = 4.4;
+            c.beginPath();
+            c.moveTo(x - 5.5, y + 4);
+            c.lineTo(x + 1, y + rowH - 4);
+            c.moveTo(x + 5.5, y + 4);
+            c.lineTo(x - 1, y + rowH - 4);
+            c.stroke();
+
+            c.strokeStyle = light;
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.moveTo(x - 4.5, y + 5);
+            c.lineTo(x, y + rowH - 5);
+            c.stroke();
+          }
+          drawTopBraid(y + 1, cols, padX);
+        }
+      } else if (stitchId === 'hdc') {
+        const rows = 4;
+        const cols = 9;
+        const padX = 16;
+        const rowH = 26;
+        const startY = 14;
+        const colW = (w - padX * 2) / cols;
+
+        for (let r = 0; r < rows; r++) {
+          const y = startY + r * rowH;
+          for (let i = 0; i < cols; i++) {
+            const x = padX + i * colW + colW * 0.5;
+            c.lineCap = 'round';
+            c.strokeStyle = deep;
+            c.lineWidth = 8.2;
+            c.beginPath();
+            c.moveTo(x + 2, y + 5);
+            c.lineTo(x - 2, y + rowH - 4);
+            c.stroke();
+
+            c.strokeStyle = base;
+            c.lineWidth = 6.2;
+            c.beginPath();
+            c.moveTo(x + 2, y + 5);
+            c.lineTo(x - 2, y + rowH - 4);
+            c.stroke();
+
+            c.strokeStyle = light;
+            c.lineWidth = 2.2;
+            c.beginPath();
+            c.moveTo(x - 5, y + rowH * 0.45);
+            c.lineTo(x + 5, y + rowH * 0.65);
+            c.stroke();
+          }
+          c.strokeStyle = dark;
+          c.lineWidth = 4.2;
+          c.beginPath();
+          c.moveTo(padX - 2, y + 3.5);
+          c.lineTo(w - padX + 2, y + 3.5);
+          c.stroke();
+          drawTopBraid(y + 1.5, cols, padX);
+        }
+      } else if (stitchId === 'dc') {
+        const rows = 3;
+        const cols = 8;
+        const padX = 18;
+        const rowH = 35;
+        const startY = 13;
+        const colW = (w - padX * 2) / cols;
+
+        for (let r = 0; r < rows; r++) {
+          const y = startY + r * rowH;
+          for (let i = 0; i < cols; i++) {
+            const x = padX + i * colW + colW * 0.5;
+            c.lineCap = 'round';
+            c.strokeStyle = deep;
+            c.lineWidth = 7.4;
+            c.beginPath();
+            c.moveTo(x, y + 5);
+            c.lineTo(x, y + rowH - 3);
+            c.stroke();
+
+            c.strokeStyle = base;
+            c.lineWidth = 5.4;
+            c.beginPath();
+            c.moveTo(x, y + 5);
+            c.lineTo(x, y + rowH - 3);
+            c.stroke();
+
+            c.strokeStyle = light;
+            c.lineWidth = 2;
+            [0.36, 0.66].forEach(t => {
+              const py = y + rowH * t;
+              c.beginPath();
+              c.moveTo(x - 4.2, py + 2.2);
+              c.lineTo(x + 4.2, py - 2.2);
+              c.stroke();
+            });
+          }
+          drawTopBraid(y + 2, cols, padX);
+        }
+      } else if (stitchId === 'tr') {
+        const rows = 2;
+        const cols = 7;
+        const padX = 20;
+        const rowH = 52;
+        const startY = 14;
+        const colW = (w - padX * 2) / cols;
+
+        for (let r = 0; r < rows; r++) {
+          const y = startY + r * rowH;
+          for (let i = 0; i < cols; i++) {
+            const x = padX + i * colW + colW * 0.5;
+            c.lineCap = 'round';
+            c.strokeStyle = deep;
+            c.lineWidth = 6.8;
+            c.beginPath();
+            c.moveTo(x, y + 5);
+            c.lineTo(x, y + rowH - 3);
+            c.stroke();
+
+            c.strokeStyle = base;
+            c.lineWidth = 4.8;
+            c.beginPath();
+            c.moveTo(x, y + 5);
+            c.lineTo(x, y + rowH - 3);
+            c.stroke();
+
+            c.strokeStyle = light;
+            c.lineWidth = 1.9;
+            [0.28, 0.52, 0.76].forEach(t => {
+              const py = y + rowH * t;
+              c.beginPath();
+              c.moveTo(x - 4, py + 2.4);
+              c.lineTo(x + 4, py - 2.4);
+              c.stroke();
+            });
+          }
+          drawTopBraid(y + 2, cols, padX);
+        }
+      } else if (stitchId === 'inc') {
+        // Fan of V-shaped increases (2 stitches sprouting from 1 base hole)
+        const clusters = 4;
+        const padX = 22;
+        const step = (w - padX * 2) / clusters;
+        drawTopBraid(102, 8, padX);
+        for (let i = 0; i < clusters; i++) {
+          const bx = padX + i * step + step * 0.5;
+          const by = 98;
+          const ty = 30;
+          [bx - 12, bx + 12].forEach((tx) => {
+            c.lineCap = 'round';
+            c.strokeStyle = deep;
+            c.lineWidth = 7.6;
+            c.beginPath();
+            c.moveTo(bx, by);
+            c.lineTo(tx, ty);
+            c.stroke();
+
+            c.strokeStyle = base;
+            c.lineWidth = 5.4;
+            c.stroke();
+
+            c.strokeStyle = light;
+            c.lineWidth = 2;
+            c.beginPath();
+            c.moveTo((bx + tx) * 0.5 - 3, (by + ty) * 0.5 + 2);
+            c.lineTo((bx + tx) * 0.5 + 3, (by + ty) * 0.5 - 2);
+            c.stroke();
+          });
+          // Shared base knot highlight
+          c.fillStyle = dark;
+          c.beginPath();
+          c.arc(bx, by, 4, 0, Math.PI * 2);
+          c.fill();
+        }
+        drawTopBraid(26, 8, padX - 4);
+      } else {
+        // Decrease (A): 2 base stitches converging into 1 top loop
+        const clusters = 4;
+        const padX = 22;
+        const step = (w - padX * 2) / clusters;
+        drawTopBraid(102, 8, padX - 4);
+        for (let i = 0; i < clusters; i++) {
+          const tx = padX + i * step + step * 0.5;
+          const ty = 30;
+          const by = 98;
+          [tx - 13, tx + 13].forEach((bx) => {
+            c.lineCap = 'round';
+            c.strokeStyle = deep;
+            c.lineWidth = 7.6;
+            c.beginPath();
+            c.moveTo(bx, by);
+            c.lineTo(tx, ty);
+            c.stroke();
+
+            c.strokeStyle = base;
+            c.lineWidth = 5.4;
+            c.stroke();
+
+            c.strokeStyle = light;
+            c.lineWidth = 2;
+            c.beginPath();
+            c.moveTo((bx + tx) * 0.5 - 3, (by + ty) * 0.5 + 2);
+            c.lineTo((bx + tx) * 0.5 + 3, (by + ty) * 0.5 - 2);
+            c.stroke();
+          });
+          // Merged top knot highlight
+          c.fillStyle = dark;
+          c.beginPath();
+          c.arc(tx, ty, 4.2, 0, Math.PI * 2);
+          c.fill();
+        }
+        drawTopBraid(26, 4, padX + 8);
+      }
+    }
+
+    function renderStitchesPage() {
+      const picker = document.getElementById('stitchColorPicker');
+      picker.innerHTML = STITCH_PREVIEW_COLORS.map(c => {
+        const active = c.hex === stitchPreviewHex;
+        return `<button type="button" data-stitch-hex="${c.hex}" title="${c.name}" class="w-6 h-6 rounded-full border-2 transition-transform hover:scale-110 ${active ? 'border-[#5C321E] ring-2 ring-[#B86B52]/40 scale-110' : 'border-black/15'}" style="background-color: ${c.hex};"></button>`;
+      }).join('');
+
+      const filterTabs = document.getElementById('stitchFilterTabs');
+      filterTabs.innerHTML = STITCH_GROUPS.map(g => {
+        const active = g.id === stitchFilterGroup;
+        return `<button type="button" data-stitch-group="${g.id}" class="px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full text-xs font-medium transition-colors ${active ? 'bg-[#5C321E] text-white' : 'bg-[#F5EFE6] text-[#6E5B4E] hover:bg-[#EAE0D3]'}">${g.name}</button>`;
+      }).join('');
+
+      const visibleStitches = stitchFilterGroup === 'all'
+        ? STITCH_GUIDES
+        : STITCH_GUIDES.filter(s => s.group === stitchFilterGroup);
+
+      const compareGrid = document.getElementById('stitchCompareGrid');
+      compareGrid.innerHTML = visibleStitches.map(st => `
+        <button type="button" data-scroll-stitch="stitch-card-${st.id}" class="text-left p-2.5 sm:p-3 rounded-xl bg-[#FCF9F5] border border-[#EAE2D6] hover:border-[#B86B52] hover:bg-[#FAF4EC] transition-all space-y-1.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs sm:text-sm font-bold text-[#3D2E24] truncate">${st.name}</span>
+            <span class="shrink-0 text-[10px] sm:text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#5C321E] text-[#FAF7F2]">${st.symbol}</span>
+          </div>
+          <div class="flex items-end gap-1 h-5 pt-0.5">
+            ${[1, 2, 3, 4].map(n => `<span class="flex-1 rounded-sm ${n <= st.heightBars ? 'bg-[#B86B52]' : 'bg-[#EAE2D6]'}" style="height: ${n * 25}%;"></span>`).join('')}
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-[#6E5B4E] gap-1">
+            <span class="truncate">${st.turningChain}</span>
+            <span class="font-medium text-[#5C321E] shrink-0">${st.density}</span>
+          </div>
+        </button>
+      `).join('');
+
+      const cardGrid = document.getElementById('stitchCardGrid');
+      cardGrid.innerHTML = visibleStitches.map(st => `
+        <article id="stitch-card-${st.id}" class="bg-white rounded-2xl border border-[#E8E0D5] shadow-sm overflow-hidden flex flex-col">
+          <div class="px-3.5 sm:px-4 py-3 bg-[#FCF9F5] border-b border-[#F1EAE0] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-[#5C321E] text-[#FAF7F2] text-xs font-mono font-bold flex items-center justify-center shrink-0">${st.symbol}</span>
+              <div>
+                <h3 class="text-sm font-bold text-[#3D2E24] leading-tight">${st.name}</h3>
+                <p class="text-[11px] text-[#8A7566]">${st.en}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="px-2 py-0.5 rounded-full bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] font-medium">${st.turningChain}</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#F5EFE6] text-[#6E5B4E]">${st.heightRatio} · ${st.density}</span>
+            </div>
+          </div>
+
+          <div class="p-3.5 sm:p-4 space-y-3.5 sm:space-y-4 flex-1 flex flex-col justify-between">
+            <div class="grid grid-cols-12 gap-2.5 sm:gap-3 items-stretch">
+              <div class="col-span-4 rounded-xl bg-[#FCF9F5] border border-[#EAE2D6] p-2 flex flex-col items-center justify-center gap-1">
+                ${st.symbolSvg}
+                <span class="text-[10px] text-[#8A7566] text-center">图解符号 (${st.symbol})</span>
+              </div>
+              <div class="col-span-8 rounded-xl border border-[#EAE2D6] overflow-hidden bg-[#F7F2EA] flex flex-col">
+                <canvas data-stitch-canvas="${st.id}" class="w-full h-[96px] sm:h-[108px] block"></canvas>
+                <div class="px-2 sm:px-2.5 py-1 bg-white/85 border-t border-[#EAE2D6] text-[10px] text-[#6E5B4E] flex items-center justify-between gap-1">
+                  <span class="shrink-0">大致纹路</span>
+                  <span class="truncate">${st.yarnOvers}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-semibold text-[#3D2E24]">钩织方法</div>
+              <ol class="space-y-1.5 text-[13px] sm:text-xs text-[#5C4B3E] leading-relaxed">
+                ${st.steps.map((step, i) => `
+                  <li class="flex items-start gap-2">
+                    <span class="w-4 h-4 rounded-full bg-[#F3ECE2] text-[#5C321E] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                    <span>${step}</span>
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#FCF9F5] border border-[#EFE6DA] space-y-1 text-xs sm:text-[11px] leading-relaxed">
+              <p class="text-[#3D2E24]"><strong class="text-[#5C321E]">纹路特点：</strong>${st.textureNote}</p>
+              <p class="text-[#6E5B4E]"><strong class="text-[#B86B52]">发圈用法：</strong>${st.scrunchieUse}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('canvas[data-stitch-canvas]').forEach(cv => {
+        drawStitchTexture(cv, cv.dataset.stitchCanvas, stitchPreviewHex);
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchPage(page, updateHash = true) {
+      currentPage = page === 'stitches' ? 'stitches' : 'studio';
+      const studioView = document.getElementById('studioView');
+      const stitchesView = document.getElementById('stitchesView');
+      const navStudio = document.getElementById('navStudio');
+      const navStitches = document.getElementById('navStitches');
+
+      const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-[#5C321E] text-[#FAF7F2] shadow-sm text-center';
+      const idleCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-[#6E5B4E] hover:text-[#3D2E24] text-center';
+
+      if (currentPage === 'stitches') {
+        studioView.classList.add('hidden');
+        stitchesView.classList.remove('hidden');
+        navStudio.className = idleCls;
+        navStitches.className = activeCls;
+        closeMobileSwatchSheet();
+        renderStitchesPage();
+      } else {
+        stitchesView.classList.add('hidden');
+        studioView.classList.remove('hidden');
+        navStudio.className = activeCls;
+        navStitches.className = idleCls;
+        renderCanvas();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (updateHash) {
+        const targetHash = currentPage === 'stitches' ? '#stitches' : '';
+        if (window.location.hash !== targetHash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search + targetHash);
+        }
+      }
+    }
+
+    document.getElementById('navStudio').addEventListener('click', () => switchPage('studio'));
+    document.getElementById('navStitches').addEventListener('click', () => switchPage('stitches'));
+    document.getElementById('btnBackToStudio').addEventListener('click', () => switchPage('studio'));
+
+    document.getElementById('stitchColorPicker').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-stitch-hex]');
+      if (!btn) return;
+      stitchPreviewHex = btn.dataset.stitchHex;
+      renderStitchesPage();
+    });
+
+    document.getElementById('stitchFilterTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-stitch-group]');
+      if (!btn) return;
+      stitchFilterGroup = btn.dataset.stitchGroup;
+      renderStitchesPage();
+    });
+
+    document.getElementById('stitchCompareGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-scroll-stitch]');
+      if (!btn) return;
+      const target = document.getElementById(btn.dataset.scrollStitch);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    window.addEventListener('hashchange', () => {
+      switchPage(window.location.hash === '#stitches' ? 'stitches' : 'studio', false);
+    });
+
     initFromUrl();
     renderPresets();
     renderAll();
+    if (window.location.hash === '#stitches') {
+      switchPage('stitches', false);
+    }
   </script>
 </body>
 </html>
