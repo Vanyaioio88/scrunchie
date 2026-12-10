@@ -129,6 +129,10 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 landscape:gap-1 lg:gap-1 shrink-0">
+            <button id="btnOutfitMatch" type="button" title="上传穿搭图自动配色" class="inline-flex items-center gap-1 px-2.5 py-1.5 landscape:px-2 landscape:py-1 lg:px-2 lg:py-1 rounded-lg text-[13px] landscape:text-xs lg:text-xs font-medium bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] hover:bg-[#F2E8DC] transition-colors whitespace-nowrap">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5 landscape:w-3 landscape:h-3 lg:w-3 lg:h-3 text-[#B86B52]"></i>
+              <span>穿搭</span>
+            </button>
             <button id="btnRandom" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 landscape:px-2 landscape:py-1 lg:px-2 lg:py-1 rounded-lg text-[13px] landscape:text-xs lg:text-xs font-medium bg-[#FCF9F5] border border-[#E2D6C8] text-[#3D2E24] hover:bg-[#F5EFE6] transition-colors whitespace-nowrap">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 landscape:w-3 landscape:h-3 lg:w-3 lg:h-3 text-[#B86B52]"></i>
               <span>灵感</span>
@@ -146,7 +150,28 @@
 
         <!-- Canvas Container -->
         <div id="canvasStage" class="relative w-full py-4 px-3 landscape:py-3 lg:h-[430px] flex items-center justify-center transition-colors duration-300" style="background: radial-gradient(circle at 30% 30%, #F7F1E8, #E9DFD1);">
+          <!-- Real Photo Switcher Bar (shown when current palette matches a preset with real photo) -->
+          <div id="realPhotoControls" class="hidden absolute top-2.5 right-2.5 z-10 flex items-center gap-1.5">
+            <div class="inline-flex items-center p-0.5 rounded-full bg-white/90 backdrop-blur-sm border border-[#DEC9B6] shadow-sm text-[11px] font-medium">
+              <button id="btnModeCanvas" type="button" class="px-2.5 py-1 rounded-full bg-[#5C321E] text-[#FAF7F2] transition-colors">模拟</button>
+              <button id="btnModePhoto" type="button" class="px-2.5 py-1 rounded-full text-[#5C321E] hover:bg-[#FAF4EC] transition-colors">实拍</button>
+            </div>
+            <button id="btnOpenCompare" type="button" title="模拟与实拍并排对比" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-[#DEC9B6] text-[11px] font-medium text-[#5C321E] hover:bg-[#FAF4EC] shadow-sm transition-colors">
+              <i data-lucide="columns-2" class="w-3 h-3 text-[#B86B52]"></i>
+              <span>对比</span>
+            </button>
+          </div>
+
           <canvas id="scrunchieCanvas" class="w-full max-w-[406px] landscape:max-w-[260px] lg:max-w-[406px] aspect-square cursor-pointer drop-shadow-md"></canvas>
+
+          <!-- Inline Real Photo View -->
+          <div id="realPhotoView" class="hidden w-full max-w-[380px] landscape:max-w-[250px] lg:max-w-[380px] aspect-square rounded-2xl overflow-hidden border border-white/80 shadow-lg relative bg-[#F5EFE6]">
+            <img id="realPhotoImg" src="" alt="钩织发圈实拍成品" class="w-full h-full object-cover" />
+            <div id="realPhotoCaption" class="absolute bottom-2.5 left-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-[#3D2E24]/75 backdrop-blur-sm text-[#FAF7F2] text-[11px] flex items-center justify-between gap-2">
+              <span id="realPhotoName" class="font-medium truncate">实拍成品</span>
+              <span class="text-[#E8D5C4] shrink-0">手工实拍 · 无滤镜</span>
+            </div>
+          </div>
         </div>
 
         <!-- Preview Controls -->
@@ -200,7 +225,17 @@
               <h2 class="text-sm font-semibold text-[#3D2E24]">圈层颜色与宽度（从里到外）</h2>
               <p id="symmetryHint" class="text-xs text-[#8A7566] mt-0.5">第 1 圈联动 3/5 圈，第 2 圈联动 6 圈</p>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2.5">
+              <div class="inline-flex items-center rounded-lg border border-[#E2D6C8] bg-[#FCF9F5] p-0.5">
+                <button type="button" id="btnUndo" title="撤销 (⌘Z)" disabled class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-[#5C321E] hover:bg-[#F5EFE6] disabled:opacity-35 disabled:pointer-events-none transition-colors">
+                  <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline">撤销</span>
+                </button>
+                <button type="button" id="btnRedo" title="重做 (⌘⇧Z)" disabled class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-[#5C321E] hover:bg-[#F5EFE6] disabled:opacity-35 disabled:pointer-events-none transition-colors">
+                  <i data-lucide="redo-2" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline">重做</span>
+                </button>
+              </div>
               <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
                 <span class="text-[13px] lg:text-xs font-medium text-[#5C321E]">联动模式</span>
                 <button id="btnSymmetry" type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-[#5C321E] transition-colors duration-200 focus:outline-none">
@@ -411,6 +446,94 @@
     </div>
   </div>
 
+  <!-- Real Photo vs Simulation Comparison Modal -->
+  <div id="photoCompareModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-2xl rounded-2xl border border-[#E8E0D5] shadow-2xl p-4 sm:p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 id="compareModalTitle" class="text-base font-bold text-[#3D2E24]">模拟配色 vs 实拍成品</h3>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FAF4EC] border border-[#DEC9B6] text-[#B86B52]">经典款实拍</span>
+          </div>
+          <p class="text-xs text-[#8A7566] mt-0.5">手工钩织在不同光线下会呈现自然毛绒质感，可参考实拍效果微调配色</p>
+        </div>
+        <button id="btnCloseCompareModal" type="button" class="p-1 rounded-lg text-[#8A7566] hover:bg-[#F5EFE6] hover:text-[#3D2E24]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="rounded-xl border border-[#EAE2D6] bg-[#FCF9F5] overflow-hidden flex flex-col">
+          <div class="px-3 py-2 border-b border-[#EFE6DA] flex items-center justify-between text-xs">
+            <span class="font-semibold text-[#3D2E24]">配色盘模拟</span>
+            <span class="text-[11px] text-[#8A7566]">7 圈示意</span>
+          </div>
+          <div class="p-3 flex items-center justify-center aspect-square" style="background: radial-gradient(circle at 30% 30%, #F7F1E8, #E9DFD1);">
+            <canvas id="compareCanvas" class="w-full h-full max-w-[280px] aspect-square"></canvas>
+          </div>
+        </div>
+        <div class="rounded-xl border border-[#EAE2D6] bg-[#FCF9F5] overflow-hidden flex flex-col">
+          <div class="px-3 py-2 border-b border-[#EFE6DA] flex items-center justify-between text-xs">
+            <span class="font-semibold text-[#3D2E24]">手工实拍成品</span>
+            <span class="text-[11px] text-[#B86B52]">自然光实拍</span>
+          </div>
+          <div class="aspect-square bg-[#F5EFE6] overflow-hidden">
+            <img id="compareRealImg" src="" alt="实拍成品图" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+
+      <div id="compareColorBar" class="flex items-center gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- Outfit Photo Auto Color Match Modal -->
+  <div id="outfitColorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-lg rounded-2xl border border-[#E8E0D5] shadow-2xl p-4 sm:p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-base font-bold text-[#3D2E24]">传穿搭图 · 自动配发圈</h3>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FAF4EC] border border-[#DEC9B6] text-[#B86B52]">本地取色</span>
+          </div>
+          <p class="text-xs text-[#8A7566] mt-0.5">上传今日穿搭或喜欢的图片，自动提取主色并匹配毛线色卡（仅在浏览器本地处理，不上传服务器）</p>
+        </div>
+        <button id="btnCloseOutfitModal" type="button" class="p-1 rounded-lg text-[#8A7566] hover:bg-[#F5EFE6] hover:text-[#3D2E24]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Upload Dropzone -->
+      <label for="outfitFileInput" id="outfitDropzone" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#DEC9B6] bg-[#FCF9F5] hover:bg-[#FAF4EC] hover:border-[#B86B52] transition-colors p-5 text-center space-y-2">
+        <div class="w-10 h-10 mx-auto rounded-xl bg-[#FAF4EC] border border-[#E5DACB] flex items-center justify-center text-[#B86B52]">
+          <i data-lucide="image-plus" class="w-5 h-5"></i>
+        </div>
+        <div class="text-xs font-semibold text-[#3D2E24]">点击选择穿搭照片（支持手机相册 / 拍照）</div>
+        <div class="text-[11px] text-[#8A7566]">建议选择光线清晰、衣服主体占比较大的照片</div>
+        <input id="outfitFileInput" type="file" accept="image/*" class="hidden" />
+      </label>
+
+      <!-- Result Area (shown after image is picked) -->
+      <div id="outfitResultArea" class="hidden space-y-3.5">
+        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-[#FCF9F5] border border-[#EAE2D6]">
+          <img id="outfitThumb" src="" alt="穿搭预览" class="w-16 h-16 rounded-xl object-cover border border-black/10 shrink-0" />
+          <div class="min-w-0 flex-1 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[#3D2E24]">提取到的穿搭主色 → 毛线色卡</span>
+              <label for="outfitFileInput" class="text-[11px] font-medium text-[#B86B52] hover:underline cursor-pointer shrink-0">换一张</label>
+            </div>
+            <div id="outfitExtractedSwatches" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[#3D2E24]">为你生成的 3 组发圈配色（点击即可套用）</div>
+          <div id="outfitPaletteOptions" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating AI Agent Button & Drawer -->
   <button id="btnOpenAgent" type="button" class="agent-pastel-btn fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 sm:right-4 z-40 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/85 text-[#4A2717] text-xs font-bold shadow-[0_8px_24px_rgba(184,107,82,0.22)] hover:brightness-105 transition-all">
     <svg class="w-4 h-4 text-[#5C321E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M12 14.2c-1.8-1.2-3.2-2.4-3.2-3.9a1.9 1.9 0 0 1 3.2-1.4 1.9 1.9 0 0 1 3.2 1.4c0 1.5-1.4 2.7-3.2 3.9Z"/></svg>
@@ -462,6 +585,7 @@
         id: 'u1',
         name: '焦糖莓果粉',
         note: '顶部作品 · 棕粉蓝撞色',
+        photo: '002.jpg',
         rings: [
           { color: '#5C321E', label: '中心底圈', width: 2.2 },
           { color: '#D88A94', label: '点缀条纹', width: 1.0 },
@@ -476,6 +600,7 @@
         id: 'u2',
         name: '浓缩海盐蓝',
         note: '左下作品 · 深棕驼金蓝',
+        photo: '001.jpg',
         rings: [
           { color: '#332118', label: '中心底圈', width: 2.2 },
           { color: '#2D6F8E', label: '点缀条纹', width: 1.0 },
@@ -490,6 +615,7 @@
         id: 'u3',
         name: '晨雾灰蓝调',
         note: '右下作品 · 浅灰双蓝白',
+        photo: '003.jpg',
         rings: [
           { color: '#B9B6AD', label: '中心底圈', width: 2.2 },
           { color: '#7A9BC0', label: '点缀条纹', width: 1.0 },
@@ -709,13 +835,68 @@
       return `第 ${idx + 1} 圈`;
     }
 
-    function setRingColor(index, hex) {
+    // ====== Undo / Redo History ======
+    const MAX_HISTORY = 40;
+    const undoStack = [];
+    const redoStack = [];
+    let lastPickerPushAt = 0;
+
+    function snapshotRings() {
+      return {
+        rings: JSON.parse(JSON.stringify(state.rings)),
+        activeRingIndex: state.activeRingIndex
+      };
+    }
+
+    function updateHistoryButtons() {
+      const btnUndo = document.getElementById('btnUndo');
+      const btnRedo = document.getElementById('btnRedo');
+      if (btnUndo) btnUndo.disabled = undoStack.length === 0;
+      if (btnRedo) btnRedo.disabled = redoStack.length === 0;
+    }
+
+    function pushHistory(coalesceMs = 0) {
+      const now = Date.now();
+      if (coalesceMs > 0 && now - lastPickerPushAt < coalesceMs) {
+        lastPickerPushAt = now;
+        return;
+      }
+      if (coalesceMs > 0) lastPickerPushAt = now;
+      undoStack.push(snapshotRings());
+      if (undoStack.length > MAX_HISTORY) undoStack.shift();
+      redoStack.length = 0;
+      updateHistoryButtons();
+    }
+
+    function undoState() {
+      if (undoStack.length === 0) return;
+      redoStack.push(snapshotRings());
+      const prev = undoStack.pop();
+      state.rings = prev.rings;
+      state.activeRingIndex = prev.activeRingIndex;
+      renderAll();
+      showToast('已撤销上一步');
+    }
+
+    function redoState() {
+      if (redoStack.length === 0) return;
+      undoStack.push(snapshotRings());
+      const next = redoStack.pop();
+      state.rings = next.rings;
+      state.activeRingIndex = next.activeRingIndex;
+      renderAll();
+      showToast('已恢复上一步');
+    }
+
+    function setRingColor(index, hex, coalesceMs = 0) {
       if (index < 0 || index >= state.rings.length) {
         showToast('请先选中要改色的圈层');
         return;
       }
       if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
       const upper = hex.toUpperCase();
+      if (state.rings[index].color.toUpperCase() === upper) return;
+      pushHistory(coalesceMs);
       state.rings[index].color = upper;
 
       if (state.symmetryMode && state.rings.length === 7) {
@@ -1047,6 +1228,7 @@
         id: p.id,
         cat: 'mine',
         isMine: true,
+        photo: p.photo || null,
         name: p.name,
         note: p.note,
         colors: p.rings.map(r => r.color),
@@ -1073,7 +1255,7 @@
         <button type="button" data-palette-id="${p.id}" class="text-left p-2.5 rounded-xl border ${p.isMine ? 'border-[#DEC9B6] bg-[#FAF4EC]' : 'border-[#E8E0D5] bg-[#FCF9F5]'} hover:border-[#B86B52] hover:bg-[#FAF4EC] transition-all">
           <div class="flex items-center justify-between gap-1 mb-2">
             <span class="text-xs font-semibold text-[#3D2E24] truncate">${p.name}</span>
-            ${p.isMine ? '<span class="shrink-0 text-[10px] px-1.5 py-0.2 rounded bg-[#5C321E] text-white">经典</span>' : ''}
+            ${p.photo ? '<span class="shrink-0 text-[10px] px-1.5 py-0.2 rounded bg-[#5C321E] text-white">实拍</span>' : (p.isMine ? '<span class="shrink-0 text-[10px] px-1.5 py-0.2 rounded bg-[#5C321E] text-white">经典</span>' : '')}
           </div>
           <div class="flex items-center gap-1">
             ${p.colors.map(c => `<span class="h-3 flex-1 rounded-sm border border-black/10" style="background-color: ${c};"></span>`).join('')}
@@ -1114,21 +1296,127 @@
       `).join('');
     }
 
+    let previewViewMode = 'canvas'; // 'canvas' | 'photo'
+
+    function getMatchedRealPreset() {
+      const curr = state.rings.map(r => r.color.toUpperCase()).join(',');
+      return USER_PRESETS.find(p => p.photo && p.rings.map(r => r.color.toUpperCase()).join(',') === curr) || null;
+    }
+
+    function updateRealPhotoUi() {
+      const matched = getMatchedRealPreset();
+      const controls = document.getElementById('realPhotoControls');
+      const photoView = document.getElementById('realPhotoView');
+      const canvasEl = document.getElementById('scrunchieCanvas');
+      const btnCanvas = document.getElementById('btnModeCanvas');
+      const btnPhoto = document.getElementById('btnModePhoto');
+
+      if (!matched) {
+        previewViewMode = 'canvas';
+        controls.classList.add('hidden');
+        photoView.classList.add('hidden');
+        canvasEl.classList.remove('hidden');
+        return;
+      }
+
+      controls.classList.remove('hidden');
+      document.getElementById('realPhotoImg').src = matched.photo;
+      document.getElementById('realPhotoName').textContent = `实拍成品 · ${matched.name}`;
+
+      if (previewViewMode === 'photo') {
+        canvasEl.classList.add('hidden');
+        photoView.classList.remove('hidden');
+        btnPhoto.className = 'px-2.5 py-1 rounded-full bg-[#5C321E] text-[#FAF7F2] transition-colors';
+        btnCanvas.className = 'px-2.5 py-1 rounded-full text-[#5C321E] hover:bg-[#FAF4EC] transition-colors';
+      } else {
+        photoView.classList.add('hidden');
+        canvasEl.classList.remove('hidden');
+        btnCanvas.className = 'px-2.5 py-1 rounded-full bg-[#5C321E] text-[#FAF7F2] transition-colors';
+        btnPhoto.className = 'px-2.5 py-1 rounded-full text-[#5C321E] hover:bg-[#FAF4EC] transition-colors';
+      }
+    }
+
+    function openPhotoCompareModal() {
+      const matched = getMatchedRealPreset();
+      if (!matched) return;
+      document.getElementById('compareModalTitle').textContent = `${matched.name} · 模拟 vs 实拍`;
+      document.getElementById('compareRealImg').src = matched.photo;
+      document.getElementById('compareColorBar').innerHTML = state.rings.map((r, i) => `
+        <div class="flex-1 flex flex-col items-center gap-1 min-w-0">
+          <span class="w-full h-4 rounded border border-black/10" style="background-color:${r.color}"></span>
+          <span class="text-[10px] font-mono text-[#8A7566] truncate">${i + 1}</span>
+        </div>
+      `).join('');
+      const modal = document.getElementById('photoCompareModal');
+      modal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        const cmpCanvas = document.getElementById('compareCanvas');
+        const dpr = window.devicePixelRatio || 1;
+        const size = Math.round((cmpCanvas.getBoundingClientRect().width || 260) * dpr);
+        cmpCanvas.width = size;
+        cmpCanvas.height = size;
+        drawScrunchie(cmpCanvas.getContext('2d'), size, state.rings, state.ruffleCount, -1, false);
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closePhotoCompareModal() {
+      document.getElementById('photoCompareModal').classList.add('hidden');
+    }
+
     function renderAll() {
       renderCanvas();
       renderRingsList();
       renderSwatches();
       renderSaved();
+      updateHistoryButtons();
+      updateRealPhotoUi();
       if (window.lucide) lucide.createIcons();
     }
 
     // ====== Event Listeners ======
+    document.getElementById('btnUndo').addEventListener('click', undoState);
+    document.getElementById('btnRedo').addEventListener('click', redoState);
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redoState();
+        else undoState();
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        redoState();
+      }
+    });
+
+    document.getElementById('btnModeCanvas').addEventListener('click', (e) => {
+      e.stopPropagation();
+      previewViewMode = 'canvas';
+      updateRealPhotoUi();
+      renderCanvas();
+    });
+    document.getElementById('btnModePhoto').addEventListener('click', (e) => {
+      e.stopPropagation();
+      previewViewMode = 'photo';
+      updateRealPhotoUi();
+    });
+    document.getElementById('btnOpenCompare').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPhotoCompareModal();
+    });
+    document.getElementById('btnCloseCompareModal').addEventListener('click', closePhotoCompareModal);
+    document.getElementById('photoCompareModal').addEventListener('click', (e) => {
+      if (e.target.id === 'photoCompareModal') closePhotoCompareModal();
+    });
+
     document.getElementById('ringList').addEventListener('click', (e) => {
       const actionBtn = e.target.closest('button[data-action]');
       if (actionBtn) {
         e.stopPropagation();
         const idx = parseInt(actionBtn.dataset.idx, 10);
         const action = actionBtn.dataset.action;
+        pushHistory();
         if (action === 'w-thin') state.rings[idx].width = 0.9;
         if (action === 'w-med') state.rings[idx].width = 1.4;
         if (action === 'w-wide') state.rings[idx].width = 2.2;
@@ -1184,11 +1472,11 @@
     });
 
     document.getElementById('mobileColorPicker').addEventListener('input', (e) => {
-      setRingColor(state.activeRingIndex, e.target.value);
+      setRingColor(state.activeRingIndex, e.target.value, 600);
     });
 
     document.getElementById('customColorPicker').addEventListener('input', (e) => {
-      setRingColor(state.activeRingIndex, e.target.value);
+      setRingColor(state.activeRingIndex, e.target.value, 600);
     });
 
     document.getElementById('customHexInput').addEventListener('change', (e) => {
@@ -1221,6 +1509,8 @@
     function applyPaletteById(id) {
       const preset = getAllPalettes().find(p => p.id === id);
       if (!preset) return;
+      pushHistory();
+      previewViewMode = 'canvas';
       if (preset.rings) {
         state.rings = JSON.parse(JSON.stringify(preset.rings));
       } else {
@@ -1232,7 +1522,7 @@
       }
       state.activeRingIndex = 0;
       renderAll();
-      showToast(`已载入「${preset.name}」`);
+      showToast(preset.photo ? `已载入「${preset.name}」（可右上角看实拍）` : `已载入「${preset.name}」`);
     }
 
     document.getElementById('paletteGrid').addEventListener('mouseover', (e) => {
@@ -1288,6 +1578,7 @@
     });
 
     document.getElementById('btnRandom').addEventListener('click', () => {
+      pushHistory();
       const bases = YARN_SWATCHES.filter(s => s.cat === 'brown' || s.cat === 'cream' || s.cat === 'blue');
       const accents = YARN_SWATCHES.filter(s => s.cat === 'pink' || s.cat === 'blue' || s.cat === 'warm');
       const trims = YARN_SWATCHES.filter(s => s.cat === 'cream');
@@ -1313,6 +1604,7 @@
     });
 
     document.getElementById('btnReverseOrder').addEventListener('click', () => {
+      pushHistory();
       const colors = state.rings.map(r => r.color).reverse();
       state.rings.forEach((r, i) => r.color = colors[i]);
       renderAll();
@@ -1339,12 +1631,14 @@
     });
 
     document.getElementById('btnPreset7').addEventListener('click', () => {
+      pushHistory();
       state.rings = JSON.parse(JSON.stringify(USER_PRESETS[0].rings));
       state.activeRingIndex = 0;
       renderAll();
     });
 
     document.getElementById('btnPreset5').addEventListener('click', () => {
+      pushHistory();
       state.rings = [
         { color: state.rings[0]?.color || '#5C321E', label: '中心底圈', width: 2.2 },
         { color: state.rings[1]?.color || '#D88A94', label: '点缀条纹', width: 1.0 },
@@ -1361,6 +1655,7 @@
         showToast('最多支持 9 圈');
         return;
       }
+      pushHistory();
       const newBand = { color: state.rings[0].color, label: '新增条纹', width: 1.0 };
       state.rings.splice(state.rings.length - 1, 0, newBand);
       state.activeRingIndex = state.rings.length - 2;
@@ -1372,6 +1667,7 @@
         showToast('最少保留 3 圈');
         return;
       }
+      pushHistory();
       state.rings.splice(state.rings.length - 2, 1);
       if (state.activeRingIndex >= state.rings.length) {
         state.activeRingIndex = state.rings.length - 1;
@@ -1397,6 +1693,7 @@
       const applyBtn = e.target.closest('button[data-apply-saved]');
       if (applyBtn) {
         const idx = parseInt(applyBtn.dataset.applySaved, 10);
+        pushHistory();
         state.rings = JSON.parse(JSON.stringify(state.savedPalettes[idx].rings));
         state.activeRingIndex = 0;
         renderAll();
@@ -1413,6 +1710,203 @@
         renderSaved();
         showToast('已删除收藏');
       }
+    });
+
+    // ====== Outfit Photo Auto Color Match ======
+    function colorDistRedmean(c1, c2) {
+      const rMean = (c1.r + c2.r) / 2;
+      const dr = c1.r - c2.r;
+      const dg = c1.g - c2.g;
+      const db = c1.b - c2.b;
+      return Math.sqrt((2 + rMean / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rMean) / 256) * db * db);
+    }
+
+    function rgbToSat(r, g, b) {
+      const max = Math.max(r, g, b) / 255;
+      const min = Math.min(r, g, b) / 255;
+      return max === 0 ? 0 : (max - min) / max;
+    }
+
+    function findNearestYarnSwatch(rgb, excludeHexes = []) {
+      let best = YARN_SWATCHES[0];
+      let bestDist = Infinity;
+      for (const sw of YARN_SWATCHES) {
+        if (excludeHexes.includes(sw.hex.toUpperCase())) continue;
+        const d = colorDistRedmean(rgb, hexToRgb(sw.hex));
+        if (d < bestDist) {
+          bestDist = d;
+          best = sw;
+        }
+      }
+      return best;
+    }
+
+    function extractDominantColorsFromImage(img) {
+      const maxDim = 96;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || img.width || 1, img.naturalHeight || img.height || 1));
+      const w = Math.max(1, Math.round((img.naturalWidth || img.width) * scale));
+      const h = Math.max(1, Math.round((img.naturalHeight || img.height) * scale));
+
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0, w, h);
+      const data = octx.getImageData(0, 0, w, h).data;
+
+      const buckets = new Map();
+      const step = 24;
+      for (let i = 0; i < data.length; i += 4) {
+        const a = data[i + 3];
+        if (a < 180) continue;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        const sat = rgbToSat(r, g, b);
+        const qr = Math.min(255, Math.round(r / step) * step);
+        const qg = Math.min(255, Math.round(g / step) * step);
+        const qb = Math.min(255, Math.round(b / step) * step);
+        const key = `${qr},${qg},${qb}`;
+        // Slightly boost chromatic clothing tones over plain white/grey backgrounds
+        const weight = (lum > 242 && sat < 0.08) ? 0.35 : (sat > 0.18 ? 1.45 : 1.0);
+        const prev = buckets.get(key) || { rSum: 0, gSum: 0, bSum: 0, count: 0, score: 0 };
+        prev.rSum += r;
+        prev.gSum += g;
+        prev.bSum += b;
+        prev.count += 1;
+        prev.score += weight;
+        buckets.set(key, prev);
+      }
+
+      const sorted = Array.from(buckets.values())
+        .map(b => ({
+          r: Math.round(b.rSum / b.count),
+          g: Math.round(b.gSum / b.count),
+          b: Math.round(b.bSum / b.count),
+          score: b.score
+        }))
+        .sort((a, b) => b.score - a.score);
+
+      const picked = [];
+      for (const c of sorted) {
+        if (picked.every(p => colorDistRedmean(c, p) >= 48)) {
+          picked.push(c);
+          if (picked.length >= 4) break;
+        }
+      }
+      return picked.length ? picked : [{ r: 92, g: 50, b: 30 }];
+    }
+
+    function buildOutfitPalettes(matchedSwatches) {
+      const m0 = matchedSwatches[0]?.hex || '#5C321E';
+      const m1 = matchedSwatches[1]?.hex || '#D88A94';
+      const m2 = matchedSwatches[2]?.hex || '#7CA5C4';
+
+      // Pick a soft cream/oat trim harmonious with m0
+      const rgb0 = hexToRgb(m0);
+      const isWarm = rgb0.r >= rgb0.b;
+      const lightTrim = isWarm ? '#D8C7AE' : '#EAE6DC';
+      const creamBase = isWarm ? '#EAE6DC' : '#FFFDF8';
+
+      // Pick a high-contrast accent from YARN_SWATCHES (complementary RGB)
+      const compRgb = { r: 255 - rgb0.r, g: 255 - rgb0.g, b: 255 - rgb0.b };
+      const contrastSwatch = findNearestYarnSwatch(compRgb, [m0.toUpperCase(), m1.toUpperCase()]);
+
+      return [
+        {
+          name: '穿搭呼应款',
+          desc: '以穿搭主色打底，点缀照片中的辅助色，和谐百搭',
+          colors: [m0, m1, m0, m2, m0, m1, lightTrim]
+        },
+        {
+          name: '温柔浅底款',
+          desc: '奶霜浅色打底，用穿搭色做细条纹，更显轻盈柔和',
+          colors: [creamBase, m0, creamBase, m1, creamBase, m0, m2]
+        },
+        {
+          name: '撞色提亮款',
+          desc: `保留主色并加入「${contrastSwatch.name}」撞色，上头更吸睛`,
+          colors: [m0, contrastSwatch.hex, m0, m1, m0, contrastSwatch.hex, lightTrim]
+        }
+      ];
+    }
+
+    let generatedOutfitOptions = [];
+
+    function openOutfitModal() {
+      document.getElementById('outfitColorModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeOutfitModal() {
+      document.getElementById('outfitColorModal').classList.add('hidden');
+    }
+
+    document.getElementById('btnOutfitMatch').addEventListener('click', openOutfitModal);
+    document.getElementById('btnCloseOutfitModal').addEventListener('click', closeOutfitModal);
+    document.getElementById('outfitColorModal').addEventListener('click', (e) => {
+      if (e.target.id === 'outfitColorModal') closeOutfitModal();
+    });
+
+    document.getElementById('outfitFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        const img = new Image();
+        img.onload = () => {
+          const dominant = extractDominantColorsFromImage(img);
+          const used = [];
+          const matched = dominant.map(rgb => {
+            const sw = findNearestYarnSwatch(rgb, used);
+            used.push(sw.hex.toUpperCase());
+            return sw;
+          });
+          // Ensure at least 3 distinct swatches for rich combinations
+          while (matched.length < 3) {
+            const fallback = findNearestYarnSwatch({ r: 216, g: 199, b: 174 }, used);
+            used.push(fallback.hex.toUpperCase());
+            matched.push(fallback);
+          }
+
+          document.getElementById('outfitThumb').src = dataUrl;
+          document.getElementById('outfitDropzone').classList.add('hidden');
+          document.getElementById('outfitResultArea').classList.remove('hidden');
+
+          document.getElementById('outfitExtractedSwatches').innerHTML = matched.map(sw => `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-[#E2D6C8] text-[11px] text-[#3D2E24]">
+              <span class="w-3 h-3 rounded-full border border-black/15" style="background-color:${sw.hex}"></span>
+              <span>${sw.name}</span>
+            </span>
+          `).join('');
+
+          generatedOutfitOptions = buildOutfitPalettes(matched);
+          document.getElementById('outfitPaletteOptions').innerHTML = generatedOutfitOptions.map((opt, i) => `
+            <button type="button" data-outfit-opt="${i}" class="w-full text-left p-3 rounded-xl border border-[#E8E0D5] bg-[#FCF9F5] hover:border-[#B86B52] hover:bg-[#FAF4EC] transition-all space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#3D2E24]">${opt.name}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#5C321E] text-[#FAF7F2] text-[11px] font-medium">一键预览</span>
+              </div>
+              <div class="flex items-center gap-1">
+                ${opt.colors.map(c => `<span class="h-4 flex-1 rounded-sm border border-black/10" style="background-color:${c}"></span>`).join('')}
+              </div>
+              <p class="text-[11px] text-[#6E5B4E]">${opt.desc}</p>
+            </button>
+          `).join('');
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('outfitPaletteOptions').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-outfit-opt]');
+      if (!btn) return;
+      const opt = generatedOutfitOptions[parseInt(btn.dataset.outfitOpt, 10)];
+      if (!opt) return;
+      applyCustomColors(opt.colors, `穿搭 · ${opt.name}`);
+      closeOutfitModal();
     });
 
     document.getElementById('btnExport').addEventListener('click', () => {
@@ -1653,6 +2147,7 @@
     });
     document.getElementById('btnLimitTrim7').addEventListener('click', () => {
       if (state.rings.length > MAX_CUSTOM_RINGS) {
+        pushHistory();
         state.rings = [...state.rings.slice(0, MAX_CUSTOM_RINGS - 1), state.rings[state.rings.length - 1]];
         if (state.activeRingIndex >= state.rings.length) {
           state.activeRingIndex = state.rings.length - 1;
@@ -1729,6 +2224,8 @@
       }
 
       function applyCustomColors(colors, name) {
+        pushHistory();
+        previewViewMode = 'canvas';
         const widths7 = [2.2, 1.0, 0.9, 1.0, 0.9, 1.0, 1.4];
         const widths5 = [2.2, 1.0, 1.1, 1.0, 1.4];
         state.rings = colors.map((c, idx) => ({
@@ -1739,6 +2236,41 @@
         state.activeRingIndex = 0;
         renderAll();
         showToast(`已预览「${name || '定制配色'}」`);
+      }
+
+      function extractMentionedStitches(text) {
+        if (!text) return [];
+        const src = String(text);
+        const found = [];
+        const add = (id, label) => {
+          if (!found.some(item => item.id === id)) found.push({ id, label });
+        };
+        if (/锁针|辫子针/.test(src)) add('ch', '锁针');
+        if (/引拔针|引拔/.test(src)) add('sl', '引拔针');
+        if (/短针/.test(src)) add('sc', '短针');
+        if (/中长针/.test(src)) add('hdc', '中长针');
+        if (/长长针/.test(src)) add('tr', '长长针');
+        const cleanedForDc = src.replace(/中长针|长长针/g, '');
+        if (/长针/.test(cleanedForDc)) add('dc', '长针');
+        if (/加针/.test(src)) add('inc', '加针');
+        if (/减针/.test(src)) add('dec', '减针');
+        return found;
+      }
+
+      function jumpToStitchCard(stitchId) {
+        agentDrawer.classList.add('hidden');
+        stitchFilterGroup = 'all';
+        switchPage('stitches');
+        if (!stitchId || stitchId === 'all') return;
+        setTimeout(() => {
+          const card = document.getElementById(`stitch-card-${stitchId}`);
+          if (!card) return;
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('ring-2', 'ring-[#B86B52]', 'ring-offset-2');
+          setTimeout(() => {
+            card.classList.remove('ring-2', 'ring-[#B86B52]', 'ring-offset-2');
+          }, 2200);
+        }, 80);
       }
 
       function renderAgentBubble(role, text, actions = []) {
@@ -1783,6 +2315,25 @@
                 </button>`;
             }
           });
+
+          const mentionedStitches = extractMentionedStitches(text);
+          if (mentionedStitches.length > 0) {
+            html += `
+              <div class="flex flex-wrap gap-1.5 max-w-[94%]">
+                ${mentionedStitches.slice(0, 4).map(st => `
+                  <button type="button" data-agent-jump-stitch="${st.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF4EC] border border-[#DEC9B6] text-[#5C321E] text-[11px] font-medium hover:bg-[#F2E8DC] transition-colors shadow-sm">
+                    <i data-lucide="book-open" class="w-3 h-3 text-[#B86B52]"></i>
+                    <span>看「${st.label}」图解</span>
+                  </button>
+                `).join('')}
+                ${mentionedStitches.length > 2 ? `
+                  <button type="button" data-agent-jump-stitch="all" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#DEC9B6] text-[#5C321E] text-[11px] font-medium hover:bg-[#FAF4EC] transition-colors">
+                    <span>全部针法图鉴 →</span>
+                  </button>
+                ` : ''}
+              </div>`;
+          }
+
           wrapper.innerHTML = html;
         }
         agentMessages.appendChild(wrapper);
@@ -1861,6 +2412,8 @@
           try { applyCustomColors(JSON.parse(decodeURIComponent(customBtn.dataset.agentApplyColors)), customBtn.dataset.agentApplyName); } catch (err) {}
           return;
         }
+        const stitchJumpBtn = e.target.closest('button[data-agent-jump-stitch]');
+        if (stitchJumpBtn) return jumpToStitchCard(stitchJumpBtn.dataset.agentJumpStitch);
         if (e.target.closest('button[data-agent-open-order]')) openOrderModal();
       });
 
